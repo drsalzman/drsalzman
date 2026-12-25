@@ -12,9 +12,10 @@ import {
 } from './vendor.js';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBX8nLKkzCP1q4yWILhMOeu0vCHOo9Ap6I",
-  authDomain: `pinochle-game.${"firebaseapp.com"}`,
-  projectId: "pinochle-game"
+  apiKey: "AIzaSyBo6bLf3tRGDTEpKpIW9dxI3L4s36AbruU",
+  authDomain: "salzman-apps.firebaseapp.com",
+  projectId: "salzman-apps",
+  appId: "1:227661756962:web:b02d58c4aa8ac342a1287b"
 };
 
 let auth = null;
@@ -111,11 +112,11 @@ export async function signUpUser(displayName, email, password) {
   }
 }
 
-export async function updateUserDisplayName(displayName) {
+export async function updateUserProfile(displayName, settings) {
   if (!currentUser) throw new Error('Not signed in');
   const cleanName = displayName.trim();
   if (!cleanName) throw new Error('Display name required');
-  await updateProfile(currentUser, { displayName: cleanName });
+  await updateProfile(currentUser, { displayName: cleanName, photoURL: JSON.stringify(settings) });
   onUserChange?.(currentUser, getOrCreateAblyClient());
   return currentUser;
 }

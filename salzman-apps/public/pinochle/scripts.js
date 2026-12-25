@@ -1,97 +1,111 @@
 // Image source files 
-const dropSrc = 'icons/drop.svg';
-const liftSrc = 'icons/lift.svg';
-const chkdSrc = 'icons/checked.svg';
+const dropSrc   = 'icons/drop.svg';
+const liftSrc   = 'icons/lift.svg';
+const chkdSrc   = 'icons/checked.svg';
 const unchkdSrc = 'icons/unchecked.svg';
-const downSrc = 'icons/down.svg';
-const editSrc = 'icons/edit.svg';
-const delSrc = 'icons/del.svg';
-const jackSrc = 'ranks/jack.svg';
-const queenSrc = 'ranks/queen.svg';
-const kingSrc = 'ranks/king.svg';
-const tenSrc = 'ranks/ten.svg';
-const aceSrc = 'ranks/ace.svg';
+const downSrc   = 'icons/down.svg';
+const jackSrc   = 'ranks/jack.svg';
+const queenSrc  = 'ranks/queen.svg';
+const kingSrc   = 'ranks/king.svg';
+const tenSrc    = 'ranks/ten.svg';
+const aceSrc    = 'ranks/ace.svg';
 const diamndSrc = 'suits/diamond.svg';
-const clubSrc = 'suits/club.svg';
-const heartSrc = 'suits/heart.svg';
-const spadeSrc = 'suits/spade.svg';
+const clubSrc   = 'suits/club.svg';
+const heartSrc  = 'suits/heart.svg';
+const spadeSrc  = 'suits/spade.svg';
 
 // Position indices (or none)
-const none = -1;                                       // also used elsewhere
-const p0 = 0;                                        // the position of the player
-const p1 = 1;                                        // the position left of the player
-const p2 = 2;                                        // the position across from the player
-const p3 = 3;                                        // the position right of the player
+const none      = -1;                                       // also used elsewhere
+const p0        = 0;                                        // the position of the player
+const p1        = 1;                                        // the position left of the player
+const p2        = 2;                                        // the position across from the player
+const p3        = 3;                                        // the position right of the player
+const ps        = 4;                                        // the position if the sign in button after rotation
 const positions = 4;                                        // the number of positions
-const pArray = [p0, p1, p2, p3];                         // pArray[p] = the position of player p
-const oArray = [p1, p2, p3];                             // oArray[p] = the position of other player o
-const next = [p1, p2, p3, p0];                         // next[p] = the position clockwise from position p
-const prev = [p3, p0, p1, p2];                         // prev[p] = the position counterclockwise from position p
-const teamE = [true, false, true, false];               // teamE[p] = true for position p of p0 and p2
-const teamO = [false, true, false, true];               // teamO[p] = true for position p of p1 and p3
+const pArray    = [p0, p1, p2, p3];                         // pArray[p] = the position of player p
+const oArray    = [p1, p2, p3];                             // oArray[p] = the position of other player o
+const next      = [p1, p2, p3, p0];                         // next[p] = the position clockwise from position p
+const prev      = [p3, p0, p1, p2];                         // prev[p] = the position counterclockwise from position p
+const teamE     = [true, false, true, false];               // teamE[p] = true for position p of p0 and p2
+const teamO     = [false, true, false, true];               // teamO[p] = true for position p of p1 and p3
 
 // Suit values (or none)
-const diamonds = 0;
-const clubs = 5;
-const hearts = 10;
-const spades = 15;
-const suits = 4;
-const sArray = [spades, hearts, clubs, diamonds];
-const suit$ = ['diamonds', , , , , 'clubs', , , , , 'hearts', , , , , 'spades'];
-const suitSrc = [diamndSrc, , , , , clubSrc, , , , , heartSrc, , , , , spadeSrc];
+const diamonds  = 0;
+const clubs     = 5;
+const hearts    = 10;
+const spades    = 15;
+const suits     = 4;
+const sArray    = [spades, hearts, clubs, diamonds];
+const suit$     = ['diamonds', , , , , 'clubs', , , , , 'hearts', , , , , 'spades'];
+const suitSrc   = [diamndSrc, , , , , clubSrc, , , , , heartSrc, , , , , spadeSrc];
 
 // Rank values (or none)
-const jack = 0;
-const queen = 1;
-const king = 2;
-const ten = 3;
-const ace = 4;
-const ranks = 5;
-const rArray = [jack, queen, king, ten, ace];
-const rank$ = ['jack', 'queen', 'king', 'ten', 'ace'];
-const rankSrc = [jackSrc, queenSrc, kingSrc, tenSrc, aceSrc];
+const jack      = 0;
+const queen     = 1;
+const king      = 2;
+const ten       = 3;
+const ace       = 4;
+const ranks     = 5;
+const rArray    = [jack, queen, king, ten, ace];
+const rank$     = ['jack', 'queen', 'king', 'ten', 'ace'];
+const rankSrc   = [jackSrc, queenSrc, kingSrc, tenSrc, aceSrc];
 
 // Card values = rank + suit (or back or absent)
-const values = 20;
-const back = 20;
-const absent = 20;
-const vArray = [
+const values    = 20;
+const back      = 20;
+const absent    = 20;
+const vArray    = [
   jack + diamonds, queen + diamonds, king + diamonds, ten + diamonds, ace + diamonds,
   jack + clubs, queen + clubs, king + clubs, ten + clubs, ace + clubs,
   jack + hearts, queen + hearts, king + hearts, ten + hearts, ace + hearts,
   jack + spades, queen + spades, king + spades, ten + spades, ace + spades
 ];
-const value$ = ['J♦', 'Q♦', 'K♦', 'T♦', 'A♦', 'J♣', 'Q♣', 'K♣', 'T♣', 'A♣', 'J♥', 'Q♥', 'K♥', 'T♥', 'A♥', 'J♠', 'Q♠', 'K♠', 'T♠', 'A♠', '--'];
+const value$    = ['J♦','Q♦','K♦','T♦','A♦','J♣','Q♣','K♣','T♣','A♣','J♥','Q♥','K♥','T♥','A♥','J♠','Q♠','K♠','T♠','A♠','--'];
 const deckCards = 80;
 const handCards = deckCards / positions;
-const cArray = [
-  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+const cArray    = [
+  0,  1,  2,  3,  4,  5,  6,  7,  8,  9,  10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
   20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
   40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
   60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79
 ];
 
-// Show values
-const counts = 0;
-const hands = 1;
+// RoleBox indices
+const play      = 0;
+const host      = 1;
+const join      = 2;
+const role$     = ['Play', 'Host', 'Join'];
+
+// ShowBox indices
+const counts    = 0;
+const hands     = 1;
 
 // Merit values for various play outcomes
-const trckMerit = 10;   // Merit(demerit) for winning(losing) the trick
-const highMerit = 10;   // Merit(demerit) for each point card won(lost)
-const rankMerit = 1;    // Merit(demerit) for each card  foe(ally) uses
-const trmpMerit = 1;    // Merit(demerit) for each trump foe(ally) uses
+const trckMerit = 10;                                       // Merit(demerit) for winning(losing) the trick
+const highMerit = 10;                                       // Merit(demerit) for each point card won(lost)
+const rankMerit = 1;                                        // Merit(demerit) for each card  foe(ally) uses
+const trmpMerit = 1;                                        // Merit(demerit) for each trump foe(ally) uses
+
+// Z index constants from styles
+const zPlay1    = '1';
+const zPlay2    = '2';
+const zPlay3    = '3';
+const zPlay4    = '4';
+const zCardImg  = '5';
+const zDropLst  = '10';
+const zHelpGrp  = '20';
 
 // suit[v] = suit of card value v
-const suit = [
+const suit      = [
   diamonds, diamonds, diamonds, diamonds, diamonds,
-  clubs, clubs, clubs, clubs, clubs,
-  hearts, hearts, hearts, hearts, hearts,
-  spades, spades, spades, spades, spades,
+  clubs,    clubs,    clubs,    clubs,    clubs,
+  hearts,   hearts,   hearts,   hearts,   hearts,
+  spades,   spades,   spades,   spades,   spades,
   none
 ];
 
 // rank[v] = rank of card value v
-const rank = [
+const rank      = [
   jack, queen, king, ten, ace,
   jack, queen, king, ten, ace,
   jack, queen, king, ten, ace,
@@ -100,7 +114,7 @@ const rank = [
 ];
 
 // high[v] = card value v is a point card
-const high = [
+const high      = [
   false, false, true, true, true,
   false, false, true, true, true,
   false, false, true, true, true,
@@ -108,52 +122,51 @@ const high = [
 ];
 
 // Bidding constants (or none)
-const pass = 0;
-const typical = 10;                                   // bots assume you have typical points if no jump bid
-const maxTake = 30;                                   // bots will toss hand if they need to take more than maxTake
+const pass      = 0;
+const typical   = 10;                                       // bots assume you have typical points if no jump bid
+const maxTake   = 30;                                       // bots will toss hand if they need to take more than maxTake
 
 // Position class
 class P {
   constructor() {
-    this.x = 0;                                     // x at card center
-    this.y = 0;                                     // y at card center
-    this.r = 0;                                     // rotation (0=portrait, pi/2=landscape)
+    this.x = 0;                                             // x at card center
+    this.y = 0;                                             // y at card center
+    this.r = 0;                                             // rotation (0=portrait, pi/2=landscape)
   }
 }
 
 // Results class
 class R {
   constructor(c) {
-    this.c = c;                                     // card number
-    this.n = 0;                                     // number of times this card had the best merit
+    this.c = c;                                             // card number
+    this.n = 0;                                             // number of times this card had the best merit
   }
 }
 
 // Card groups
-const gone = 0;                                         // gone (not yet dealt, hidden from view, or pulled)
-const heap = 1;                                         // heap of dealt cards
-const hand = 2;                                         // normal hand position
-const cntr = 3;                                         // center position
+const gone = 0;                                             // gone (not yet dealt, hidden from view, or pulled)
+const heap = 1;                                             // heap of dealt cards
+const hand = 2;                                             // normal hand position
+const cntr = 3;                                             // center position
 
 // Card class
 class C {
   constructor() {
-    this.c = 0;                                  // card number
-    this.p = 0;                                  // position value
-    this.o = false;                              // position is team O (p1 or p3)
-    this.v = 0;                                  // card value
-    this.s = 0;                                  // card suit
-    this.r = 0;                                  // card rank
-    this.t = false;                              // card take is one
-    this.g = 0;                                  // card group
-    this.m = false;                              // card is in trump
-    this.z = 0;                                  // draw order
-    this.f = false;                              // display face if true
-    this.k = false;                              // card known to all positions
-    this.gone = new P;                              // gone position
-    this.heap = new P;                              // heap position
-    this.hand = new P;                              // hand position
-    this.cntr = new P;                              // cntr position
+    this.c = 0;                                             // card number
+    this.p = 0;                                             // position value
+    this.o = false;                                         // position is team O (p1 or p3)
+    this.v = 0;                                             // card value
+    this.s = 0;                                             // card suit
+    this.r = 0;                                             // card rank
+    this.t = false;                                         // card take is one
+    this.g = 0;                                             // card group
+    this.m = false;                                         // card is in trump
+    this.f = false;                                         // display face if true
+    this.k = false;                                         // card known to all positions
+    this.gone = new P;                                      // gone position
+    this.heap = new P;                                      // heap position
+    this.hand = new P;                                      // hand position
+    this.cntr = new P;                                      // cntr position
   }
 }
 
@@ -167,7 +180,7 @@ const plyr = [
 
 // cpArray[p] = card indices assigned to position p
 const cpArray = [
-  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  [0,  1,  2,  3,  4,  5,  6,  7,  8,  9,  10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
   [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39],
   [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59],
   [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]
@@ -183,57 +196,111 @@ const maxCards = [Array(values), Array(values), Array(values), Array(values)];
 const minCards = [Array(values), Array(values), Array(values), Array(values)];
 
 // Page elements
+const safeDiv = document.getElementById('safeDiv');
+const helpIco = document.getElementById('helpIco');
+const lineIco = document.getElementById('lineIco');
+const lbbyPag = document.getElementById('lbbyPag');
+const lbbyBtn = document.getElementById('lbbyBtn');
+const lbbyTxt = document.getElementById('lbbyTxt');
+const gamePag = document.getElementById('gamePag');
+const trmpIco = document.getElementById('trmpIco');
+const trmpTxt = document.getElementById('trmpTxt');
+const bid_Div = document.getElementById('bid_Div');
+const passBtn = document.getElementById('passBtn');
+const lessBtn = document.getElementById('lessBtn');
+const bid_Btn = document.getElementById('bid_Btn');
+const moreBtn = document.getElementById('moreBtn');
+const bid_Txt = document.getElementById('bid_Txt');
+const trmBtns = document.getElementById('trmBtns');
+const needDiv = document.getElementById('needDiv');
+const needBtn = document.getElementById('needBtn');
+const tossBtn = document.getElementById('tossBtn');
+const needTxt = document.getElementById('needTxt');
+const handDiv = document.getElementById('handDiv');
+const handPar = document.getElementById('handPar');
+const handBtn = document.getElementById('handBtn');
+const handTxt = document.getElementById('handTxt');
+const infoDiv = document.getElementById('infoDiv');
+const infoBdr = document.getElementById('infoBdr');
+const infoGrd = document.getElementById('infoGrd');
+const infoTxt = document.getElementById('infoTxt');
+const datBlks = document.getElementById('datBlks');
+const snInDlg = document.getElementById('snInDlg');
+const snInFrm = document.getElementById('snInFrm');
+const snInEml = document.getElementById('snInEml');
+const snInPsw = document.getElementById('snInPsw');
+const snInImg = document.getElementById('snInImg');
+const snInMsg = document.getElementById('snInMsg');
+const snInBtn = document.getElementById('snInBtn');
+const snUpDlg = document.getElementById('snUpDlg');
+const snUpFrm = document.getElementById('snUpFrm');
+const snUpNam = document.getElementById('snUpNam');
+const snUpEml = document.getElementById('snUpEml');
+const snUpPsw = document.getElementById('snUpPsw');
+const snUpImg = document.getElementById('snUpImg');
+const cnfmPsw = document.getElementById('cnfmPsw');
+const cnfmImg = document.getElementById('cnfmPsw');
+const snUpMsg = document.getElementById('snUpMsg');
+const snUpBtn = document.getElementById('snUpBtn');
+const setsDlg = document.getElementById('setsDlg');
+const setsFrm = document.getElementById('setsFrm');
+const setsNam = document.getElementById('setsNam');
+const stsBoxs = document.getElementById('stsBoxs');
+const setsCls = document.getElementById('setsCls');
+const setsBtn = document.getElementById('setsBtn');
+const setsMsg = document.getElementById('setsMsg');
+const lineDlg = document.getElementById('lineDlg');
+const termDlg = document.getElementById('termDlg');
+const leftDlg = document.getElementById('leftDlg');
+const leftNam = document.getElementById('leftNam');
+
+const roleBox = Array.from(document.querySelectorAll('.roleBox'));
 const nameRow = Array.from(document.querySelectorAll('.nameRow'));
-const nameBlk = Array.from(document.querySelectorAll('.nameBlk'));
-const nameBtn = Array.from(document.querySelectorAll('.nameBtn'));
-const nameSpn = Array.from(document.querySelectorAll('.nameSpn'));
-const nameImg = Array.from(document.querySelectorAll('.nameImg'));
-const nameInp = Array.from(document.querySelectorAll('.nameInp'));
-const nameLst = Array.from(document.querySelectorAll('.nameLst'));
-const botBlk = Array.from(document.querySelectorAll('.botBlk'));
-const botBox = Array.from(document.querySelectorAll('.botBox'));
-const showInp = Array.from(document.querySelectorAll('.showInp'));
+const dropBtn = Array.from(document.querySelectorAll('.dropBtn'));
+const dropSpn = Array.from(document.querySelectorAll('.dropSpn'));
+const dropImg = Array.from(document.querySelectorAll('.dropImg'));
+const dropLst = Array.from(document.querySelectorAll('.dropLst'));
 const meldSpn = Array.from(document.querySelectorAll('.meldSpn'));
 const dataNam = Array.from(document.querySelectorAll('.dataNam'));
 const dataBid = Array.from(document.querySelectorAll('.dataBid'));
 const dataHnt = Array.from(document.querySelectorAll('.dataHnt'));
 const dataSpn = Array.from(document.querySelectorAll('.dataSpn'));
-const trumpBtn = Array.from(document.querySelectorAll('.trumpBtn'));
+const trmpBtn = Array.from(document.querySelectorAll('.trmpBtn'));
 const needPar = Array.from(document.querySelectorAll('.needPar'));
 const handCel = Array.from(document.querySelectorAll('.handCel'));
-const slideImg = Array.from(document.querySelectorAll('.slideImg'));
-const cardImg = Array.from(document.querySelectorAll('#cardImg img'));
-const faceImg = Array.from(document.querySelectorAll('#faceImg img'));
-const backImg = Array.from(document.querySelectorAll('#backImg img'));
-const infoCell = Array.from(document.querySelectorAll('#infoGrd div'));
-const helpDiv = Array.from(document.querySelectorAll('#helpPag div'));
+const slidImg = Array.from(document.querySelectorAll('.slidImg'));
+const cardImg = Array.from(document.querySelectorAll('.cardImg'));
+const faceImg = Array.from(document.querySelectorAll('.faceImg'));
+const backImg = Array.from(document.querySelectorAll('.backImg'));
+const infoCel = Array.from(document.querySelectorAll('.infoCel'));
+const helpTpc = Array.from(document.querySelectorAll('.helpTpc'));
+const setsBox = Array.from(document.querySelectorAll('.setsBox'));
+const setsImg = Array.from(document.querySelectorAll('.setsImg'));
 
 // Timer constants
-const dealTime = 2000;                                 // milliseconds to deal all cards
-const wsTime = 1000;                                 // milliseconds between websocket heartbeats
-const pongTime = 2000;                                 // milliseconds between websocket pongs (max)
-const fadeDelay = 5000;                                 // milliseconds to fade in slider
+const dealTime  = 2000;                                     // milliseconds to deal all cards
+const fadeDelay = 5000;                                     // milliseconds to fade in slider
 
 // Client message syntax (txed to server)                   Server action
 // ======================================                   =============
-const pingSyn = '{"id":$,"ping":#}';                      // tx lost messages then tx pong
-const loginSyn = '{"id":$,"t":#,"login":$}';               // login then tx ins to awaiting
-const groupSyn = '{"id":$,"t":#,"group":[$]}';             // tx outs to old and ins to new
+const pingSyn   = '{"id":$,"ping":#}';                      // tx lost messages then tx pong
+const loginSyn  = '{"id":$,"t":#,"login":$}';               // login then tx ins to awaiting
+const groupSyn  = '{"id":$,"t":#,"group":[$]}';             // tx outs to old and ins to new
 const logoutSyn = '{"id":$,"t":#,"logout":$}';              // tx outs to group then logout
 const spreadSyn = '{"id":$,"t":#,...}';                     // tx modified message to group
 
 // Server message syntax (txed to client)                   Client action
 // ======================================                   =============
-const pongSyn = '{"id":$,"pong":#}';                      // tx lost messages then tx ping
-const inSyn = '{"id":$,"t":#,"in":$}';                  // start when all in
+const pongSyn   = '{"id":$,"pong":#}';                      // tx lost messages then tx ping
+const inSyn     = '{"id":$,"t":#,"in":$}';                  // start when all in
 const playerSyn = '{"id":$,"t":#,"player":[$],"flag":[!]}'; // set up game
-const dealSyn = '{"id":$,"t":#,"deal":[#]}';              // deal cards
-const bidSyn = '{"id":$,"t":#,"bid":#}';                 // bid hand
-const trumpSyn = '{"id":$,"t":#,"trump":#,"toss":!}';      // pick trump and toss/play hand
+const dealSyn   = '{"id":$,"t":#,"deal":[#]}';              // deal cards
+const bidSyn    = '{"id":$,"t":#,"bid":#}';                 // bid hand
+const trumpSyn  = '{"id":$,"t":#,"trump":#,"toss":!}';      // pick trump and toss/play hand
 const playOkSyn = '{"id":$,"t":#,"playOk":$}';              // play when all ok
-const playSyn = '{"id":$,"t":#,"play":#}';                // play card
+const playSyn   = '{"id":$,"t":#,"play":#}';                // play card
 const nextOkSyn = '{"id":$,"t":#,"nextOk":$}';              // deal next/logout when all ok
-const outSyn = '{"id":$,"t":#,"out":$}';                 // reload app
+const outSyn    = '{"id":$,"t":#,"out":$}';                 // reload app
 
 // Message semantics                                        Example
 // =================                                        =======
@@ -250,7 +317,7 @@ const outSyn = '{"id":$,"t":#,"out":$}';                 // reload app
 // ping:   number of messages received                      ping:0
 // play:   0=p0c0, 1=p0c1, ...79=p3c19                      play:62
 // playOk: name of player ready for play                    playOk:'South'
-// player: [0]=maker, [1]=left, [2]=across, [3]=right       player:['South','West','North'...]
+// player: [0]=host, [1]=left, [2]=across, [3]=right        player:['South','West','North'...]
 // pong:   number of messages received                      pong:0
 // t:      number of messages transmitted                   t:0
 // toss:   true=toss, false=play                            toss:true;
@@ -274,17 +341,20 @@ const valSyn = '{w:{id:$,...},group:[$],rxed:#,txed:#,txms:#,q:[$]}';
 // q:      queue of stringified server messages             q:['{"in":"South"}']
 
 // Comm variables and constants
-let websocket = null;                                 // websocket object (or null)
-let wsTimer = 0;                                    // websocket heatbeat timer
-let pongTimer = 0;                                    // websocket message timeout
-let online = false;                                // true when player[0] is online
-let rxed = 0;                                    // number of messages received
-let txed = 0;                                    // number of messages transmitted
-let txms = 0;                                    // milliseconds since epoch of latest transmission
-const q = [];                                   // queue of outgoing message strings
-const setOk = [];                                   // [p]=position p ok to set game
-const playOk = [];                                   // [p]=position p ok to play
-const nextOk = [];                                   // [p]=position p ok to deal next hand or play next game
+let online    = false;                                      // true when player[0] is online
+const setOk   = [];                                         // [p]=position p ok to set game
+const playOk  = [];                                         // [p]=position p ok to play
+const nextOk  = [];                                         // [p]=position p ok to deal next hand or play next game
+
+// Authentication error codes and corresponding message
+const errCode = [
+  'auth/invalid-credential', 'auth/invalid-email', 'auth/email-already-in-use', 'auth/weak-password', 
+  'auth/user-disabled', 'auth/user-token-expired', 'auth/too-many-requests', 'auth/network-request-failed'
+]
+const errMsg  = [
+  'Invalid email or password', 'Invalid email address', 'Account already exists', 'Password too short',
+  'Account disabled', 'Please sign in again', 'Try again later', 'Network error'
+]
 
 // validSyn[i] = pattern for message i
 const validSyn = [
@@ -304,64 +374,73 @@ const msgLocal = [
   true, true, true, true, true, false
 ];
 
-// Player settings (stored in player's sessionStorage and device's localStorage as defaults)
-let version = '0.6';                                // version of game and player settings
-let role = 'solo';                               // Player's role ('solo', 'make' or 'join')
-const names = ['East', 'North', 'South', 'West'];   // list of past players
-const player = ['South', 'West', 'North', 'East'];   // player[p] is name at position p (can't be empty)
-const robot = [false, true, true, true];            // robot[p] is true if position p is a robot
-const show = [true, false];                        // show[counts/hands] is true if counts/hands are to be shown
+// Player settings stored in localStorage as defaults
+let show      = [true, false];                              // show[counts/hands] is true if counts/hands are to be shown
 
-// Game variables and constants from maker's perspective
-const helpStack = [];                                   // stack of help pages
-let pPlayer = 0;                                    // position of player from maker's perspective
-const card = [                                     // card[c] = deck card c
+// Game constants
+const player  = ['South', 'West', 'North', 'East'];         // player[p] is name at position p (can't be empty)
+const robot   = [false, true, true, true];                  // robot[p] is true if position p is a robot
+const helpStk = [];                                         // stack of help pages
+const menuLst = ['Sign In', 'Settings', 'Reload'];          // sign in / sign out menu
+const hstName = [];                                         // potential host names
+const gstName = [];                                         // potential guest names
+const botName = ['West', 'North', 'East'];                  // potential robot names
+const card    = [                                           // card[c] = deck card c
   new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C,
   new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C,
   new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C,
   new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C, new C
 ];
-let dealer = p0;                                   // the position who is dealing or last dealt
-let bidder = p1;                                   // the position who is bidding or won the bid
-let position = none;                                 // the position who is choosing then playing a card
-const bid = [none, none, none, none];             // bid[p] = position p's bid (or none or pass)
-const est = [typical, typical, typical, typical]; // est[p] = position p's estimated meld based on jump bids
-let trump = none;                                 // the bidder's trump suit
-let toss = false;                                // the bidder's toss decision
-let chosen = none;                                 // the card number that was chosen
-let leadCard = none;                                 // the card number that was lead
-let highCard = none;                                 // the card number of the highest card so far
-let meldE = 0;                                    // team E's meld
-let meldO = 0;                                    // team O's meld
-let needE = 0;                                    // points team E needs to take in order to save
-let needO = 0;                                    // points team O needs to take in order to save
-let takeE = 0;                                    // points team E has taken so far in hand
-let takeO = 0;                                    // points team O has taken so far in hand
-let scoreE = 0;                                    // team E's total points so far in game
-let scoreO = 0;                                    // team O's total points so far in game
-let playZ = -1000;                                // z-index for played card (auto-increments)
+const bid     = [none, none, none, none];                   // bid[p] = position p's bid (or none or pass)
+const est     = [typical, typical, typical, typical];       // est[p] = position p's estimated meld based on jump bids
+
+// Game variables
+let role      = play;                                       // player's role (play, host or join)
+let usrName = '';                                           // player's name
+let pPlayer   = 0;                                          // position of player from host's perspective
+let dealer    = p0;                                         // the position who is dealing or last dealt
+let bidder    = p1;                                         // the position who is bidding or won the bid
+let position  = none;                                       // the position who is choosing then playing a card
+let trump     = none;                                       // the bidder's trump suit
+let toss      = false;                                      // the bidder's toss decision
+let chosen    = none;                                       // the card number that was chosen
+let leadCard  = none;                                       // the card number that was lead
+let highCard  = none;                                       // the card number of the highest card so far
+let meldE     = 0;                                          // team E's meld
+let meldO     = 0;                                          // team O's meld
+let needE     = 0;                                          // points team E needs to take in order to save
+let needO     = 0;                                          // points team O needs to take in order to save
+let takeE     = 0;                                          // points team E has taken so far in hand
+let takeO     = 0;                                          // points team O has taken so far in hand
+let scoreE    = 0;                                          // team E's total points so far in game
+let scoreO    = 0;                                          // team O's total points so far in game
 
 // Dynamic sizes
-let vw0 = 0;                                    // previous view width
-let vh0 = 0;                                    // previous view height
-let vw = 0;                                    // view width
-let vh = 0;                                    // view height
-let cardw = 0;                                    // card width
-let cardh = 0;                                    // card height
-let iconw = 0;                                    // icon width
-let iconh = 0;                                    // icon height
-let pad = 0;                                    // padding around display elements
+let vw0       = 0;                                          // previous view width
+let vh0       = 0;                                          // previous view height
+let vw        = 0;                                          // view width
+let vh        = 0;                                          // view height
+let cardw     = 0;                                          // card width
+let cardh     = 0;                                          // card height
+let iconw     = 0;                                          // icon width
+let iconh     = 0;                                          // icon height
+let pad       = 0;                                          // padding around display elements
 
 // Global drag and drop variables
-let pickedC = 0;                                    // Picked card number
-let pickedE = null;                                 // Picked element
-let offsetX = 0;                                    // offset of pointer X from card X
-let offsetY = 0;                                    // offset of pointer Y from card Y
-let strt = '';                                   // start transform
-let fnsh = '';                                   // finish transform
+let pickedC   = 0;                                          // Picked card number
+let pickedE   = null;                                       // Picked element
+let offsetX   = 0;                                          // offset of pointer X from card X
+let offsetY   = 0;                                          // offset of pointer Y from card Y
+let strt      = '';                                         // start transform
+let fnsh      = '';                                         // finish transform
 
-// Animation varaiables
-let fadeId = 0;                                    // fade timer id
+// Animation variables
+let fadeId    = 0;                                          // fade timer id
+let resizing  = false;                                      // resize in progress
+
+/////////////////////////////////////////////////////////////
+//                     HELPER FUNCTIONS                    //
+/////////////////////////////////////////////////////////////
 
 // Compare function to sort in ascending order
 function up(a, b) {
@@ -464,11 +543,11 @@ function marriages(p, s) {
 function meld(p, t) {
   let m = 0;
   m += [0, 10, 100, 500, 500][arounds(p, ace)];
-  m += [0, 8, 80, 500, 500][arounds(p, king)];
-  m += [0, 6, 60, 500, 500][arounds(p, queen)];
-  m += [0, 4, 40, 500, 500][arounds(p, jack)];
-  m += [0, 16 - 4, 150 - 8, 500 - 12, 500 - 16][runs(p, t)];
-  m += [0, 4, 30, 90, 500][pinochles(p)];
+  m += [0,  8,  80, 500, 500][arounds(p, king)];
+  m += [0,  6,  60, 500, 500][arounds(p, queen)];
+  m += [0,  4,  40, 500, 500][arounds(p, jack)];
+  m += [0, 12, 142, 488, 484][runs(p, t)];
+  m += [0,  4,  30,  90, 500][pinochles(p)];
   for (const s of sArray)
     m += marriages(p, s) * (s == t ? 4 : 2);
   return m;
@@ -520,21 +599,21 @@ function tagMeld() {
   needE = teamO[bidder] ? 20 : (meldE < 20 ? bid[bidder] : Math.max(20, bid[bidder] - meldE));
   needO = teamE[bidder] ? 20 : (meldO < 20 ? bid[bidder] : Math.max(20, bid[bidder] - meldO));
   for (const c of cArray)
-    card[c].m = card[c].s == trump;
+    card[c].m = card[c].s == trump;                         
   for (const p of pArray) {                                   // for each position,
-    if ((teamO[p] && meldO < 20) || (teamE[p] && meldE < 20)) {     // if position's team can't keep their meld,
+    if ((teamO[p] && meldO < 20) || (teamE[p] && meldE < 20)) { // if position's team can't keep their meld,
       if (p == bidder)                                            // if position won the bid,
-        for (const r of [queen, king])                               // tag one trump marriage (if possible, to allow play)
+        for (const r of [queen, king])                              // tag one trump marriage (if possible, to allow play)
           tagCards(p, r + trump, Math.min(marriages(p, trump)), 1);
       for (const s of sArray)                                     // show any aces around (house rule?)
         tagCards(p, ace + s, arounds(p, ace));
-    } else {                                                    // if position's team may be able to keep their meld,
+    } else {                                                      // if position's team may be able to keep their meld,
       for (const r of [jack, queen, king, ace])                   // tag arounds
         for (const s of sArray)
           tagCards(p, r + s, arounds(p, r));
       for (const r of rArray)                                     // tag runs in trump
         tagCards(p, r + trump, runs(p, trump));
-      tagCards(p, jack + diamonds, pinochles(p));                   // tag pinochles
+      tagCards(p, jack + diamonds, pinochles(p));                 // tag pinochles
       tagCards(p, queen + spades, pinochles(p));
       for (const r of [queen, king])                              // tag marriages
         for (const s of sArray)
@@ -562,7 +641,7 @@ function tagMeld() {
         maxCards[p][queen + s] = Math.min(maxCards[p][queen + s], nKnown(p, queen + s));
       else if (nKnown(p, king + s) < nKnown(p, queen + s))
         maxCards[p][king + s] = Math.min(maxCards[p][king + s], nKnown(p, king + s));
-    if (nKnown(p, jack + diamonds) < nKnown(p, queen + spades))       // cap maxCards if missing a card for a pinochle
+    if (nKnown(p, jack + diamonds) < nKnown(p, queen + spades)) // cap maxCards if missing a card for a pinochle
       maxCards[p][jack + diamonds] = Math.min(maxCards[p][jack + diamonds], nKnown(p, jack + diamonds));
     else if (nKnown(p, queen + spades) < nKnown(p, jack + diamonds))
       maxCards[p][queen + spades] = Math.min(maxCards[p][queen + spades], nKnown(p, queen + spades));
@@ -574,7 +653,7 @@ function tagMeld() {
       maxCards[p][ten + trump] = Math.min(maxCards[p][ten + trump], nKnown(p, ten + trump));
   }
   for (const p of pArray)                                     // for each position,
-    for (const v of vArray) {                                   // cap maxCards at minCards + loose cards        
+    for (const v of vArray) {                                   // cap maxCards at minCards + loose cards
       const loose = 4 - minCards[p0][v] - minCards[p1][v] - minCards[p2][v] - minCards[p3][v];
       maxCards[p][v] = Math.min(maxCards[p][v], minCards[p][v] + loose);
     }
@@ -635,7 +714,7 @@ function run(p) {
 function botSuit() {
   const partner = next[next[bidder]];
   let n = 0, t;
-  if (nRank(bidder, king) + nRank(bidder, queen) == 0)          // if no kings or queens (must toss),
+  if (nRank(bidder, king) + nRank(bidder, queen) == 0)        // if no kings or queens (must toss),
     for (const s of sArray) {                                   // pick suit with most aces then tens then jacks
       if (nValue(bidder, ace + s) > n) {
         n = nValue(bidder, ace + s);
@@ -685,7 +764,7 @@ function botToss() {
 
 // Return true if card c can be chosen based on leadCard, highCard, and trump (disturbing nothing)
 function legal(c) {
-  if (card[c].g != hand)                                        // c's not in hand, c's illegal
+  if (card[c].g != hand)                                      // c's not in hand, c's illegal
     return false;
   if (leadCard == none)                                       // If no lead card (and no high card), c's legal
     return true;
@@ -695,7 +774,7 @@ function legal(c) {
     for (const i of cpArray[card[c].p])                         // if position can follow but doesn't, c's illegal
       if (card[i].g == hand && card[i].s == card[leadCard].s)
         return false;
-    if (card[c].m && card[c].r > card[highCard].r)                // if position overtrumps, c's legal
+    if (card[c].m && card[c].r > card[highCard].r)              // if position overtrumps, c's legal
       return true;
     for (const i of cpArray[card[c].p])                         // if position can overtrump but doesn't, c's illegal
       if (card[i].g == hand && card[i].m && card[i].r > card[highCard].r)
@@ -762,17 +841,17 @@ function showHints() {
     let n = 0, i = 0;
     for (const r of rArray)
       n += remaining[r + trump] - nValue(p0, r + trump);
-    trumpTxt.textContent = n;
+    trmpTxt.textContent = n;
     for (const o of oArray) {
       for (const s of sArray) {
         n = 0;
         for (const r of rArray)
           n += capMaxCards(o, r + s, p0);
-        if (n == 0)                                                   // if no cards in suit, display 'X'
+        if (n == 0)                                                 // if no cards in suit, display 'X'
           dataSpn[i++].innerHTML = 'X';
-        else if (minCards[o][ace + s] > 0)                              // otherwise, if ace in suit, display 'A'
+        else if (minCards[o][ace + s] > 0)                          // otherwise, if ace in suit, display 'A'
           dataSpn[i++].innerHTML = 'A';
-        else if (capMaxCards(o, ace + s, p0) == 0)                        // otherwise, if no ace in suit, display '↓'
+        else if (capMaxCards(o, ace + s, p0) == 0)                  // otherwise, if no ace in suit, display '↓'
           dataSpn[i++].innerHTML = `<img src=${downSrc}>`;
         else                                                        // otherwise, display '?'
           dataSpn[i++].innerHTML = '?';
@@ -780,7 +859,7 @@ function showHints() {
       dataHnt[o].style.display = nCards(o) > 0 ? 'inline' : 'none';
     }
   } else {
-    trumpTxt.textContent = '';
+    trmpTxt.textContent = '';
     dataHnt[p1].style.display = dataHnt[p2].style.display = dataHnt[p3].style.display = 'none';
   }
 }
@@ -859,7 +938,7 @@ function bestMerit(v, bestC, playC, p, leadCard0, highCard0, nPlayed) {
             }
           }
         } else {                                                    // otherwise,
-          if (sc != sl || rc <= rh) {                                     // if c doesn't follow lead or doesn't beats high,
+          if (sc != sl || rc <= rh) {                                 // if c doesn't follow lead or doesn't beats high,
             for (const c of cpArray[p])                                 // if p can follow lead & beat high, c's no good
               if (suit[v[c]] == sl && v[c] > vh)
                 continue nextC;
@@ -874,7 +953,7 @@ function bestMerit(v, bestC, playC, p, leadCard0, highCard0, nPlayed) {
             }
           }
         }
-        if (sc == sh && rc > rh || tc && !th)                             // if c beats h or c's trump and h's not,
+        if (sc == sh && rc > rh || tc && !th)                       // if c beats h or c's trump and h's not,
           h = c;                                                      // new high card.
       }
       // Legal card: play it
@@ -927,7 +1006,7 @@ function botCard() {
   const cardV = Array(deckCards).fill(0);
   const nPlayed = nGroup(cntr);
   const results = [
-    new R(0), new R(1), new R(2), new R(3), new R(4), new R(5), new R(6), new R(7), new R(8), new R(9),
+    new R(0),  new R(1),  new R(2),  new R(3),  new R(4),  new R(5),  new R(6),  new R(7),  new R(8),  new R(9),
     new R(10), new R(11), new R(12), new R(13), new R(14), new R(15), new R(16), new R(17), new R(18), new R(19),
     new R(20), new R(21), new R(22), new R(23), new R(24), new R(25), new R(26), new R(27), new R(28), new R(29),
     new R(30), new R(31), new R(32), new R(33), new R(34), new R(35), new R(36), new R(37), new R(38), new R(39),
@@ -1032,13 +1111,11 @@ function relocate() {
   }
 }
 
-// Move card c from c0(?), group g0 after delay d to c1(?), group g1, zIndex z1, face f1 over time t
-function moveCard(c, g0, d, g1, z1, f1, t, c0, c1) {
+// Move card c from c0(?), group g0 after delay d to c1(?), group g1, face f1 over time t
+function moveCard(c, g0, d, g1, f1, t, c0, c1) {
   c0 = c0 ?? c;
   c1 = c1 ?? c;
   card[c].g = g1;
-  /*cardImg[c].style.zIndex = z1;*/
-  card[c].z = z1;
   if (card[c].f != f1)
     cardImg[c].src = f1 ? faceImg[card[c].v].src : backImg[0].src;
   card[c].f = f1;
@@ -1056,69 +1133,76 @@ function moveCard(c, g0, d, g1, z1, f1, t, c0, c1) {
 // Update everyone's estimate of bidder's meld if jump bid
 function updateEst(newBid) {
   const max0 = Math.max(50, ...bid);                          // note high bid so far
-  if (bid[bidder] == none && newBid > max0 + 1 && newBid < 60)        // if jump bid,
+  if (bid[bidder]==none && newBid>max0 + 1 && newBid<60)        // if jump bid,
     est[bidder] = (newBid - max0) * 10;                         // adjust everyone's estimate of bidder's meld
 }
 
-// Save player settings whenever a player setting changes
-function saveSettings() {
-  sessionStorage.pinochle = JSON.stringify({ version, role, names, player, robot, show });
-  localStorage.pinochle = JSON.stringify({ version, role, names, player, robot, show });
+// Initialize player names based on role and sign in status
+function initPlayer() {
+  switch (role) {
+    case play:
+      player[p0] = usrName==''? 'South' : usrName;
+      player[p1] = 'West';
+      player[p2] = 'North';
+      player[p3] = 'East';
+      break;
+    case host:
+      player[p0] = usrName==''? 'TBD' : usrName;
+      player[p1] = usrName==''? 'TBD' : (gstName.length>0? gstName[0] : 'TBD');
+      player[p2] = usrName==''? 'TBD' : (gstName.length>1? gstName[1] : 'TBD');
+      player[p3] = usrName==''? 'TBD' : (gstName.length>2? gstName[2] : 'TBD');
+      break;
+    case join:
+      player[p0] = usrName==''? 'TBD' : (hstName.length>0? hstName[0] : 'TBD');
+      player[p1] = 'TBD';
+      player[p2] = 'TBD';
+      player[p3] = 'TBD';
+  }
 }
 
-// Reset playPag then show list l (or none)
-function resetPlayPag(l) {
-  const waiting = getComputedStyle(playTxt).display == 'block';
-  roleGrd.style.opacity = waiting ? '0.4' : '1.0';
-  soloBox.src = role == 'solo' ? chkdSrc : unchkdSrc;
-  makeBox.src = role == 'make' ? chkdSrc : unchkdSrc;
-  joinBox.src = role == 'join' ? chkdSrc : unchkdSrc;
-  soloBox.disabled = makeBox.disabled = joinBox.disabled = waiting;
-  nameRow[1].style.display = nameRow[2].style.display = nameRow[3].style.display = role == 'join' ? 'none' : '';
+// Reset lbbyPag with hidden dropLsts
+function resetLbbyPag() {
+  dropSpn[ps].textContent = usrName==''? 'Sign In' : usrName;
+  dropLst[ps].style.visibility = 'hidden';
+  dropImg[ps].src = dropSrc;
+  menuLst[0] = usrName==''? 'Sign In' : 'Sign Out';
+  for (const r of [play, host, join])
+    roleBox[r].src = role==r? chkdSrc : unchkdSrc;
   for (const p of pArray) {
-    nameBlk[p].style.opacity = waiting ? '0.4' : '1.0';
-    nameInp[p].style.display = 'none';
-    nameBtn[p].style.display = 'block';
-    nameBtn[p].disabled = waiting;
-    nameSpn[p].textContent = player[p];
-    nameLst[p].innerHTML = '';
-    nameLst[p].style.visibility = 'hidden';
-    nameImg[p].src = dropSrc;
-    botBlk[p].style.visibility = p != p0 && role == 'make' ? 'visible' : 'hidden';
-    botBlk[p].style.opacity = waiting ? '0.4' : '1.0';
-    botBox[p].src = robot[p] ? chkdSrc : unchkdSrc;
-    botBox[p].disabled = waiting;
+    dropSpn[p].textContent = player[p];
+    dropLst[p].style.visibility = 'hidden';
+    dropImg[p].src = dropSrc;
   }
-  showGrd.style.display = role == 'join' ? 'none' : '';
-  showGrd.style.opacity = waiting ? '0.4' : '1.0';
-  for (const s of [counts, hands]) {
-    showInp[s].src = show[s] ? chkdSrc : unchkdSrc;
-    showInp[s].disabled = waiting;
+  switch (role) {
+    case play:
+      dropBtn[p0].disabled = true;
+      dropBtn[p1].disabled = dropBtn[p2].disabled = dropBtn[p3].disabled = true;
+      break;
+    case host:
+      dropBtn[p0].disabled = true;
+      dropBtn[p1].disabled = dropBtn[p2].disabled = dropBtn[p3].disabled = usrName=='';
+      break;
+    case join:
+      dropBtn[p0].disabled = usrName=='' || hstName.length==0;
+      dropBtn[p1].disabled = dropBtn[p2].disabled = dropBtn[p3].disabled = true;
   }
-  playBtn.textContent = role == 'solo' ? 'Play' : (role == 'make' ? 'Start' : 'Join');
-  playBtn.disabled = role == 'join' ? player[p0] == 'TBD' : player.includes('TBD');
-  if (l != none) {
-    let h = `<div onclick=newEvent(event)><span style=font-style:italic>New name</span><img src=${editSrc}></div>`;
-    for (const n of names)
-      h += `<div><span onclick=namEvent(event)>${n}</span><img src=${delSrc} onclick=delEvent(event)></div>`;
-    nameLst[l].innerHTML = h;
-    nameLst[l].style.visibility = 'visible';
-    nameImg[l].src = liftSrc;
-  }
+  nameRow[p0].style.opacity = dropBtn[p0].disabled? '0.4' : '1.0';
+  nameRow[p1].style.opacity = nameRow[p2].style.opacity = nameRow[p3].style.opacity = dropBtn[p1].disabled? '0.4' : '1.0';
+  lbbyBtn.textContent = role$[role];
+  lbbyBtn.style.opacity = player.includes('TBD')? '0.4' : '1.0', lbbyBtn.disabled = player.includes('TBD');
+  lbbyBtn.style.display = role!=play&&usrName=='' || role==join? 'none' : '';
+  lbbyTxt.textContent = usrName==''? 'Please sign in' : 'Waiting for host';
+  lbbyTxt.style.display = role!=play&&usrName=='' || role==join? 'block' : 'none';
 }
 
-// Create or recreate a websocket if browser is onLine, and not running from debugger
-function createSocket(force = false) {
-  if (force || (navigator.onLine && location.hostname)) {
-    const hst = location.hostname;
-    const url = hst == 'pinochle.koyeb.app' ? `wss://${hst}/ws` : `ws://${hst}:3000`;
-    websocket = new WebSocket(url);
-    websocket.onclose = wsCloseEvent;
-    websocket.onerror = wsErrorEvent;
-    websocket.onmessage = wsMessageEvent;
-    websocket.onopen = wsOpenEvent;
-    hrefTxt.textContent = `${location.protocol}//${hst}${location.port ? (':' + location.port) : ''}`;
-  }
+// Show dropLst for position p
+function showLst(p) {
+  const list = p==p0? hstName : (p==ps? menuLst : [...botName, ...gstName].sort());
+  dropLst[p].innerHTML = '';
+  for (const item of list)
+    dropLst[p].innerHTML += `<div class=dropItm>${item}</div>`;
+  dropLst[p].style.visibility = 'visible';
+  dropImg[p].src = liftSrc;
 }
 
 // Copy source array to existing array
@@ -1132,14 +1216,14 @@ function conforms(string = '', pattern = '') {
   let s = 0;                                                  // s is the current string index
   let p = 0;                                                  // p is the current pattern index
   let inArray = false;                                        // inArray is true between '[' and ']'
-  while (s < string.length && p < pattern.length) {               // while indices are within string and pattern;
-    const s2 = string.slice(s, s + 2);                            // s2 is next 2 string chars
-    const s4 = string.slice(s, s + 4);                            // s4 is next 4 string chars
-    const s5 = string.slice(s, s + 5);                            // s5 is next 5 string chars
-    const p3 = string.slice(p, p + 3);                            // p3 is next 3 pattern chars
+  while (s < string.length && p < pattern.length) {           // while indices are within string and pattern;
+    const s2 = string.slice(s, s + 2);                          // s2 is next 2 string chars
+    const s4 = string.slice(s, s + 4);                          // s4 is next 4 string chars
+    const s5 = string.slice(s, s + 5);                          // s5 is next 5 string chars
+    const p3 = string.slice(p, p + 3);                          // p3 is next 3 pattern chars
     switch (pattern[p]) {                                       // if the pattern char...
       case '[':                                                   // ...signals start of array,
-        if (s2 == '[]' && (p3 == '[#]' || p3 == '[$]' || p3 == '[!]')) {    // if string '[]' and pattern '[#]', '[$]' or '[!]',
+        if (s2=='[]' && (p3=='[#]' || p3=='[$]' || p3=='[!]')) {    // if string '[]' and pattern '[#]', '[$]' or '[!]',
           p += 3;                                                     // advance pattern index
           s += 2;                                                     // advance string index
           break;                                                      // accept and continue
@@ -1162,8 +1246,8 @@ function conforms(string = '', pattern = '') {
           return false;                                               // return string doesn't conform to pattern
         while (digits.includes(string[s]))                          // while string char is a digit,
           s += 1;                                                     // advance string index
-        p += !inArray || string[s] != ',' ? 1 : 0;                     // if !inArray or string !comma, advance pattern index
-        s += inArray && string[s] == ',' ? 1 : 0;                      // if inArray and string comma, advance string index
+        p += !inArray || string[s] != ',' ? 1 : 0;                // if !inArray or string !comma, advance pattern index
+        s += inArray && string[s] == ',' ? 1 : 0;                 // if inArray and string comma, advance string index
         break;
       case '$':                                                   // ...is '$',
         if (string[s] != '"')                                       // if string char isn't '"',
@@ -1174,19 +1258,19 @@ function conforms(string = '', pattern = '') {
         if (string[s] != '"')                                       // if string char isn't '"',
           return false;                                               // return string doesn't conform to pattern
         s += 1;                                                     // advance string index
-        p += !inArray || string[s] != ',' ? 1 : 0;                     // if !inArray or string !comma, advance pattern index
-        s += inArray && string[s] == ',' ? 1 : 0;                      // if inArray and string comma, advance string index
+        p += !inArray || string[s] != ',' ? 1 : 0;                  // if !inArray or string !comma, advance pattern index
+        s += inArray && string[s] == ',' ? 1 : 0;                   // if inArray and string comma, advance string index
         break;
       case '!':                                                   // ...is '!',
-        if (s4 != 'true' && s5 != 'false')                              // if string is invalid,
+        if (s4 != 'true' && s5 != 'false')                          // if string is invalid,
           return false;                                               // return string doesn't conform to pattern
-        s += s4 == 'true' ? 4 : 5;                                     // advance string index
-        p += !inArray || string[s] != ',' ? 1 : 0;                     // if !inArray or string !comma, advance pattern index
-        s += inArray && string[s] == ',' ? 1 : 0;                      // if inArray and string comma, advance string index
+        s += s4 == 'true' ? 4 : 5;                                  // advance string index
+        p += !inArray || string[s] != ',' ? 1 : 0;                  // if !inArray or string !comma, advance pattern index
+        s += inArray && string[s] == ',' ? 1 : 0;                   // if inArray and string comma, advance string index
         break;
       case '.':                                                   // ...is '.',
         p += 3;                                                     // advance pattern index to char beyond '...'
-        while (s < string.length && string[s] != pattern[p])            // while string char isn't char beyond '...',
+        while (s < string.length && string[s] != pattern[p])        // while string char isn't char beyond '...',
           s += 1;                                                     // advance string index
         break;
       default:                                                    // otherwise,
@@ -1196,7 +1280,7 @@ function conforms(string = '', pattern = '') {
         s += 1;                                                     // advance string index
     }
   }
-  return s == string.length && p == pattern.length;               // if all parsed, return string conforms to pattern
+  return s == string.length && p == pattern.length;           // if all parsed, return string conforms to pattern
 }
 
 // Return index of the pattern that matches the object (or none)
@@ -1209,21 +1293,9 @@ function msgIndex(string = '', pattern = ['']) {
 
 // Send server message object m and, if also local, dispatch message
 function send(m) {
-  const s = JSON.stringify({ id: player[0], t: q.length, ...m }); // s = stringified message object
-  if (role != 'solo') {                                       // if not solo,
-    q.push(s);                                                  // add stringified message to queue
-    if (online) {                                               // if online,
-      for (let i = txed; txed < q.length; i++) {                      // for each untxed message in queue,
-        websocket.send(q[i]);                                       // tx untxed message
-        txed++;                                                     // update txed counter
-        txms = Date.now();                                          // update tx counter
-      }
-      clearInterval(wsTimer);                                     // delay beat to avoid unneeded resends
-      wsTimer = setInterval(wsTimerEvent, wsTime);
-    }
-  }
-  if (msgLocal[msgIndex(s, validSyn)])                            // if message string is also ok to dispatch,
-    setTimeout(msgFunct[msgIndex(s, validSyn)], 0, m);              // dispatch message object
+  const s = JSON.stringify({id:player[0],t:0,...m });
+  if (msgLocal[msgIndex(s, validSyn)])
+    setTimeout(msgFunct[msgIndex(s, validSyn)], 0, m);
 }
 
 /////////////////////////////////////////////////////////////
@@ -1231,56 +1303,56 @@ function send(m) {
 /////////////////////////////////////////////////////////////
 
 // Send leftMsg and reload app
-function termOkEvent() {
+function termBtnEvent() {
   location.reload();
 }
 
 // Cancel termination
-function termCancelEvent() {
+function termClsEvent() {
   termDlg.close();
 }
 
-// Show termination dialog, then await termOkEvent or cancel
-function appCloseEvent() {
+// Show termination dialog, then await termBtnEvent or cancel
+function pageClsEvent() {
   termDlg.showModal();
 }
 
-// Hide current helpDiv (if any); display new helpDiv topic
-function helpEvent(event) {
+// Hide current helpTpc (if any); display new helpTpc topic
+function helpBtnEvent(event) {
   const topic = event.target.dataset.topic;
-  resetPlayPag(none);
-  for (const div of helpDiv)
-    if (div.id == topic) {
-      if (helpStack.length)
-        helpStack.at(-1).style.display = 'none';
-      div.style.display = 'block';
-      helpStack.push(div);
+  resetLbbyPag();
+  for (const e of helpTpc)
+    if (e.id == topic) {
+      if (helpStk.length)
+        helpStk.at(-1).style.display = 'none';
+      e.style.display = 'block';
+      helpStk.push(e);
       break;
     }
 }
 
-// Pop and hide current helpDiv, then display previous helpDiv
+// Pop and hide current helpTpc, then display previous helpTpc
 function helpClsEvent() {
-  if (helpStack.length > 0)
-    helpStack.pop().style.display = 'none';
-  if (helpStack.length > 0)
-    helpStack.at(-1).style.display = 'block';
+  if (helpStk.length > 0)
+    helpStk.pop().style.display = 'none';
+  if (helpStk.length > 0)
+    helpStk.at(-1).style.display = 'block';
 }
 
 // Display infoDiv
-function infoEvent() {
+function trmpIcoEvent() {
   infoBdr.textContent = `${player[bidder]} won bid.`;
   let i = 0;
   for (const s of sArray)
-    infoCell[i++].textContent = remaining[ace + s] - nValue(p0, ace + s);
+    infoCel[i++].textContent = remaining[ace + s] - nValue(p0, ace + s);
   for (const s of sArray) {
     let q = 0;
     for (const r of rArray)
       q += remaining[r + s] - nValue(p0, r + s);
-    infoCell[i++].textContent = q;
+    infoCel[i++].textContent = q;
   }
   infoGrd.style.display = show[counts] ? 'grid' : 'none';
-  infoTake.textContent = `Your take: ${takeE} of ${needE}. Their take: ${takeO} of ${needO}.`;
+  infoTxt.textContent = `Your take: ${takeE} of ${needE}. Their take: ${takeO} of ${needO}.`;
   infoDiv.style.display = 'flex';
 }
 
@@ -1290,7 +1362,7 @@ function infoClsEvent() {
 }
 
 // Reload app after player clicks Ok for left dialog
-function leftOkEvent() {
+function leftBtnEvent() {
   location.reload();
 }
 
@@ -1314,7 +1386,7 @@ function nextOkEvent(m) {
   else {
     if (takeO == 50 || takeE == 50 || scoreO >= 500 || scoreE >= 500)
       location.reload();
-    else if (dealer == p0 || role != 'join' && robot[dealer]) {
+    else if (dealer == p0 || role != join && robot[dealer]) {
       let h = Array(deckCards).fill(0).map((h, i, a) => i % handCards);
       shuffleArray(h, deckCards);
       h = [...h.slice(0, 20).sort(down), ...h.slice(20, 40).sort(down), ...h.slice(40, 60).sort(down), ...h.slice(60, 80).sort(down)];
@@ -1337,7 +1409,7 @@ function handEndedEvent() {
   const tossO = teamO[bidder] && toss;
   const bidE = Math.max(bid[p0], bid[p2]);
   const bidO = Math.max(bid[p1], bid[p3]);
-  dataBlks.style.display = 'none';
+  datBlks.style.display = 'none';
   handCel[4].innerHTML = scoreE;
   handCel[5].innerHTML = scoreO;
   handCel[7].innerHTML = teamE[bidder] ? bidE : 'Pass';
@@ -1370,7 +1442,7 @@ function handEndedEvent() {
 function trickViewedEvent() {
   for (const c of cArray)
     if (card[c].g == cntr)
-      moveCard(c, cntr, 0, gone, 100, false, dealTime / 10, c, cpArray[card[highCard].p][0]);
+      moveCard(c, cntr, 0, gone, false, dealTime / 10, c, cpArray[card[highCard].p][0]);
   if (nGroup(hand) > 0) {
     position = card[highCard].p;
     chosen = leadCard = highCard = none;
@@ -1378,8 +1450,8 @@ function trickViewedEvent() {
   } else {
     takeO += card[highCard].o ? 2 : 0;
     takeE += !card[highCard].o ? 2 : 0;
-    trumpIco.style.display = 'none';
-    trumpTxt.textContent = '';
+    trmpIco.style.display = 'none';
+    trmpTxt.textContent = '';
     dataHnt[p1].style.display = dataHnt[p2].style.display = dataHnt[p3].style.display = 'none';
     setTimeout(handEndedEvent, dealTime / 10);
   }
@@ -1396,9 +1468,10 @@ function trickPlayedEvent() {
 
 // Close hand, advance position, then await trickPlayedEvent(all played) or refannedEvent
 function cardPlayedEvent() {
+  cardImg[chosen].style.zIndex = [zPlay1, zPlay2, zPlay3, zPlay4][nGroup(cntr)-1];
   relocate();
   for (const c of cpArray[position])
-    moveCard(c, card[c].g, 0, card[c].g, card[c].z, card[c].f, 0);
+    moveCard(c, card[c].g, 0, card[c].g, card[c].f, 0);
   position = next[position];
   if (nGroup(cntr) == positions)
     setTimeout(trickPlayedEvent, 100);
@@ -1411,7 +1484,7 @@ function playEvent(m) {
   chosen = (m.play + (deckCards - pPlayer * handCards)) % deckCards;
   log(`${player[position]}: {play:${value$[card[chosen].v]}}`);
   clearTimeout(fadeId);
-  slideImg[p0].style.opacity = slideImg[p1].style.opacity = slideImg[p2].style.opacity = slideImg[p3].style.opacity = '0';
+  slidImg[p0].style.opacity = slidImg[p1].style.opacity = slidImg[p2].style.opacity = slidImg[p3].style.opacity = '0';
   // if chosen card is in high suit and doesn't beat non-ace high card, position must not have any cards that can beat the high card 
   if (highCard != none && card[chosen].s == card[highCard].s && card[highCard].r != ace && card[chosen].r <= card[highCard].r)
     for (let v = card[highCard].v + 1; v <= ace + card[highCard].s; v++)
@@ -1441,7 +1514,7 @@ function playEvent(m) {
   for (const p of pArray)
     maxCards[p][card[chosen].v] = Math.min(maxCards[p][card[chosen].v], minCards[p][card[chosen].v] + loose);
   if (position != p0)
-    moveCard(chosen, card[chosen].g, 0, cntr, playZ++, true, dealTime / 10);
+    moveCard(chosen, card[chosen].g, 0, cntr, true, dealTime / 10);
   setTimeout(cardPlayedEvent, dealTime / 10);
 }
 
@@ -1473,7 +1546,6 @@ function pointerUpEvent(e) {
   if (pickedE) {
     if (deltaY == 0 || deltaY > cardh / 2) {
       card[pickedC].g = cntr;
-      /*cardImg[pickedC].style.zIndex = card[pickedC].z = playZ++;*/
       strt = fnsh;
       fnsh = `translate(${card[pickedC].cntr.x}px, ${card[pickedC].cntr.y}px)`;
       pickedE.animate([{ transform: strt }, { transform: fnsh }], { duration: dealTime / 10, fill: 'forwards' });
@@ -1493,9 +1565,9 @@ function pointerUpEvent(e) {
 
 // If my bot, choose card & send cardMsg, then await pointerDown/pointerMove/pointerDown/cardMsg events
 function refannedEvent() {
-  helpIco.dataset.topic = 'playHelp';
+  helpIco.dataset.topic = 'playHlp';
   showHints();
-  fadeId = setTimeout(() => { slideImg[position].style.opacity = '1' }, fadeDelay);
+  fadeId = setTimeout(() => { slidImg[position].style.opacity = '1' }, fadeDelay);
   for (const c of cpArray[p0]) {
     if (nGroup(cntr) <= [3, 0, 1, 2][position] && card[c].g == hand)
       cardImg[c].style.filter = `brightness(${legal(c) ? '100%' : '70%'})`;
@@ -1505,7 +1577,7 @@ function refannedEvent() {
       cardImg[c].onpointerup = pointerUpEvent;
     }
   }
-  if (role != 'join' && robot[position]) {
+  if (role != join && robot[position]) {
     chosen = botCard();
     send({ play: (chosen + pPlayer * handCards) % deckCards });
   }
@@ -1520,13 +1592,13 @@ function meldGatheredEvent() {
   relocate();
   for (const c of cArray)
     if (show[hands] || card[c].p == p0)
-      moveCard(c, gone, 0, hand, c, true, dealTime / 10);
+      moveCard(c, gone, 0, hand, true, dealTime / 10);
     else
-      moveCard(c, gone, 0, hand, -c, false, dealTime / 10);
+      moveCard(c, gone, 0, hand, false, dealTime / 10);
   for (const p of pArray)
     dataBid[p].style.display = 'none';
-  trumpIco.src = suitSrc[trump];
-  trumpIco.style.display = 'block';
+  trmpIco.src = suitSrc[trump];
+  trmpIco.style.display = 'block';
   setTimeout(refannedEvent, dealTime / 10);
 }
 
@@ -1542,7 +1614,7 @@ function playOkEvent(m) {
     needDiv.style.display = 'none';
     for (const c of cArray) {
       cardImg[c].style.filter = 'brightness(100%)';
-      moveCard(c, hand, 0, gone, -c, false, dealTime / 10);
+      moveCard(c, hand, 0, gone, false, dealTime / 10);
     }
     if (toss)
       setTimeout(handEndedEvent, dealTime / 10);
@@ -1552,11 +1624,11 @@ function playOkEvent(m) {
 }
 
 // Send trumpMsg (if bidder is player), signal ready, replace buttons with wait message
-function okBtnEvent() {
+function needBtnEvent() {
   if (bidder == p0)
     send({ trump: trump, toss: false });
   send({ playOk: player[0] });
-  okBtn.style.display = tossBtn.style.display = 'none';
+  needBtn.style.display = tossBtn.style.display = 'none';
   needTxt.textContent = 'Waiting for others.';
   needTxt.style.display = 'block';
 }
@@ -1565,12 +1637,12 @@ function okBtnEvent() {
 function tossBtnEvent() {
   send({ trump: trump, toss: true });
   send({ playOk: player[0] });
-  okBtn.style.display = tossBtn.style.display = 'none';
+  needBtn.style.display = tossBtn.style.display = 'none';
   needTxt.textContent = 'Waiting for others.';
   needTxt.style.display = 'block';
 }
 
-// Display needDiv, then await okBtnEvent or tossBtnEvent
+// Display needDiv, then await needBtnEvent or tossBtnEvent
 function meldFannedEvent() {
   needPar[0].innerHTML = `${bidder == p0 ? 'You' : player[bidder]} picked ${suit$[trump]}.`;
   needPar[1].innerHTML = `Your meld is ${meldE < 20 ? '<20' : meldE}.<br>Their meld is ${meldO < 20 ? '<20' : meldO}.`;
@@ -1580,47 +1652,47 @@ function meldFannedEvent() {
     needPar[2].innerHTML = `${player[bidder]} tossed the hand.`;
   else
     needPar[2].innerHTML = `You need ${needE} points.<br>They need ${needO} points.`;
-  okBtn.style.display = bidder == p0 && marriages(p0, trump) == 0 ? 'none' : 'inline';
+  needBtn.style.display = bidder == p0 && marriages(p0, trump) == 0 ? 'none' : 'inline';
   tossBtn.style.display = bidder == p0 ? 'inline' : 'none';
   needTxt.style.display = 'none';
   needDiv.style.display = 'flex';
-  helpIco.dataset.topic = 'tossHelp';
+  helpIco.dataset.topic = 'tossHlp';
 }
 
 // Dim/display meld, then await meldFanned event
 function regatheredEvent() {
-  for (const c of cArray)                                     // group p0 and known cards into positions' hands
+  for (const c of cArray)
     card[c].g = card[c].p == p0 || card[c].k ? hand : gone;
-  relocate();                                                 // reset card and data text locations
-  for (const c of cArray) {                                   // dim unknown cards and move cards to their new locations
+  relocate();
+  for (const c of cArray) {
     cardImg[c].style.filter = card[c].k ? 'brightness(100%)' : 'brightness(70%)';
-    moveCard(c, gone, 0, card[c].g, c, true, dealTime / 10);
+    moveCard(c, gone, 0, card[c].g, true, dealTime / 10);
   }
-  setTimeout(meldFannedEvent, dealTime / 10);                   // await meldFanned event
+  setTimeout(meldFannedEvent, dealTime / 10);
 }
 
 // Set trump/toss and, if I'm not the bid winner, tag meld, clear bid text, gather hands then await regathered event
 function trumpEvent(m) {
   log(`${player[bidder]}: {trump:${suit$[m.trump]}, toss:${m.toss}}`);
-  trump = m.trump;                                            // set trump suit and toss flag
+  trump = m.trump;
   toss = m.toss;
   playOk[0] = robot[0], playOk[1] = robot[1], playOk[2] = robot[2], playOk[3] = robot[3];
-  if (bidder != p0) {                                         // if bid winner isn't me,
-    tagMeld();                                                  // tag the meld cards
-    bidDiv.style.display = 'none';                              // clear bid text
-    for (const c of cArray)                                     // gather hands
-      moveCard(c, hand, 0, gone, -c, false, dealTime / 10);
-    setTimeout(regatheredEvent, dealTime / 10);                   // await regathered event
+  if (bidder != p0) {
+    tagMeld();
+    bid_Div.style.display = 'none';
+    for (const c of cArray)
+      moveCard(c, hand, 0, gone, false, dealTime / 10);
+    setTimeout(regatheredEvent, dealTime / 10);
   }
 }
 
-// Set trump, tag meld, clear trumpBtns, gather hands, then await regathered event
-function trumpBtnEvent(e) {
-  trump = e.target.dataset.suit;
+// Set trump, tag meld, clear trmBtns, gather hands, then await regathered event
+function trmpBtnEvent(e) {
+  trump = suit$.indexOf(e.target.dataset.suit);
   tagMeld();
-  trumpBtns.style.display = 'none';
+  trmBtns.style.display = 'none';
   for (const c of cArray)
-    moveCard(c, hand, 0, gone, -c, false, dealTime / 10);
+    moveCard(c, hand, 0, gone, false, dealTime / 10);
   setTimeout(regatheredEvent, dealTime / 10);
 }
 
@@ -1640,24 +1712,24 @@ function passBtnEvent() {
   send({ bid: pass });
 }
 
-// Decrease bid button value, then await lessBtn, bidBtn or moreBtn
+// Decrease bid button value, then await lessBtn, bid_Btn or moreBtn
 function lessBtnEvent() {
   const highBid = Math.max(...bid, 49);
-  if (Number(bidBtn.value) != highBid + (highBid < 60 ? 1 : 5))
-    bidBtn.value = Number(bidBtn.value) - (Math.max(...bid, Number(bidBtn.value)) <= 60 ? 1 : 5);
-  if (Number(bidBtn.value) == highBid + (highBid < 60 ? 1 : 5))
+  if (Number(bid_Btn.value) != highBid + (highBid < 60 ? 1 : 5))
+    bid_Btn.value = Number(bid_Btn.value) - (Math.max(...bid, Number(bid_Btn.value)) <= 60 ? 1 : 5);
+  if (Number(bid_Btn.value) == highBid + (highBid < 60 ? 1 : 5))
     lessBtn.disabled = true;
 }
 
 // Send bidMsg, then await bidMsg or declareMsg
-function bidBtnEvent() {
-  logBid(Number(bidBtn.value), 'Undisclosed');
-  send({ bid: Number(bidBtn.value) });
+function bid_BtnEvent() {
+  logBid(Number(bid_Btn.value), 'Undisclosed');
+  send({ bid: Number(bid_Btn.value) });
 }
 
-// Increase bid button value, then await lessBtn, bidBtn or moreBtn
+// Increase bid button value, then await lessBtn, bid_Btn or moreBtn
 function moreBtnEvent() {
-  bidBtn.value = Number(bidBtn.value) + (Math.max(...bid, Number(bidBtn.value)) >= 60 ? 5 : 1);
+  bid_Btn.value = Number(bid_Btn.value) + (Math.max(...bid, Number(bid_Btn.value)) >= 60 ? 5 : 1);
   lessBtn.disabled = false;
 }
 
@@ -1690,75 +1762,76 @@ function botBidEvent() {
   send({ bid: b });
 }
 
-// Display bidDiv, handle situation, then await trumpBtn, trumpMsg, botBid, lessBtn, bidBtn, moreBtn or bidMsg event
+// Display bid_Div, handle situation, then await trmpBtn, trumpMsg, botBid, lessBtn, bid_Btn, moreBtn or bidMsg event
 function fannedEvent() {
-  while (bid[bidder] == pass)                                 // skip players who already passed
+  while (bid[bidder] == pass)
     bidder = next[bidder];
-  meldSpn[0].textContent = meld(p0, spades);                 // display bidDiv
+  meldSpn[0].textContent = meld(p0, spades);
   meldSpn[1].textContent = meld(p0, hearts);
   meldSpn[2].textContent = meld(p0, clubs);
   meldSpn[3].textContent = meld(p0, diamonds);
   if (bidder == p0) {
-    bidBtn.value = nextBid();
+    bid_Btn.value = nextBid();
     lessBtn.disabled = true;
     passBtn.disabled = moreBtn.disabled = nPass() == 3;
-    passBtn.style.display = lessBtn.style.display = bidBtn.style.display = moreBtn.style.display = 'inline';
-    bidTxt.style.display = 'none';
+    passBtn.style.display = lessBtn.style.display = bid_Btn.style.display = moreBtn.style.display = 'inline';
+    bid_Txt.style.display = 'none';
   } else {
-    passBtn.style.display = lessBtn.style.display = bidBtn.style.display = moreBtn.style.display = 'none';
-    bidTxt.textContent = `Waiting for ${player[bidder]}.`;
-    bidTxt.style.display = 'inline';
+    passBtn.style.display = lessBtn.style.display = bid_Btn.style.display = moreBtn.style.display = 'none';
+    bid_Txt.textContent = `Waiting for ${player[bidder]}.`;
+    bid_Txt.style.display = 'inline';
   }
-  bidDiv.style.display = 'flex';
-  if (nPass() == 3 && bid[bidder] != none) {                      // if bidding is complete,
-    position = bidder;                                          // first position will be the bid winner
-    toss = false;                                               // hand is not tossed yet
-    if (bidder == p0) {                                         // if user won the bid,
-      bidDiv.style.display = 'none';                              // clear bid text
-      trumpBtn[0].value = `Spades (${meld(p0, spades)})`;         // display trump text and await trumpBtnEvent
-      trumpBtn[1].value = `Hearts (${meld(p0, hearts)})`;
-      trumpBtn[2].value = `Clubs (${meld(p0, clubs)})`;
-      trumpBtn[3].value = `Diamonds (${meld(p0, diamonds)})`;
-      trumpBtn[0].disabled = marriages(p0, spades) == 0 && !noMarriages(bidder);
-      trumpBtn[1].disabled = marriages(p0, hearts) == 0 && !noMarriages(bidder);
-      trumpBtn[2].disabled = marriages(p0, clubs) == 0 && !noMarriages(bidder);
-      trumpBtn[3].disabled = marriages(p0, diamonds) == 0 && !noMarriages(bidder);
-      trumpBtns.style.display = 'flex';
-      helpIco.dataset.topic = 'trumpHelp';
-    } else if (role != 'join' && robot[bidder]) {                 // otherwise, if my bot won the bid,
-      send({ trump: botSuit(), toss: botToss() });                 // send my bot's trumpMsg
-    } else {                                                    // otherwise,
-      bidTxt.textContent = `Waiting for ${player[bidder]}.`;     // await trumpEvent
+  bid_Div.style.display = 'flex';
+  if (nPass() == 3 && bid[bidder] != none) {
+    position = bidder;
+    toss = false;
+    if (bidder == p0) {
+      bid_Div.style.display = 'none';
+      trmpBtn[0].value = `Spades (${meld(p0, spades)})`;
+      trmpBtn[1].value = `Hearts (${meld(p0, hearts)})`;
+      trmpBtn[2].value = `Clubs (${meld(p0, clubs)})`;
+      trmpBtn[3].value = `Diamonds (${meld(p0, diamonds)})`;
+      trmpBtn[0].disabled = marriages(p0, spades) == 0 && !noMarriages(bidder);
+      trmpBtn[1].disabled = marriages(p0, hearts) == 0 && !noMarriages(bidder);
+      trmpBtn[2].disabled = marriages(p0, clubs) == 0 && !noMarriages(bidder);
+      trmpBtn[3].disabled = marriages(p0, diamonds) == 0 && !noMarriages(bidder);
+      trmBtns.style.display = 'flex';
+      helpIco.dataset.topic = 'trumpHlp';
+    } else if (role != join && robot[bidder]) {
+      send({ trump: botSuit(), toss: botToss() });
+    } else {
+      bid_Txt.textContent = `Waiting for ${player[bidder]}.`;
     }
-  } else if (role != 'join' && robot[bidder]) {                 // otherwise, if it's my bot's bid,
-    setTimeout(botBidEvent, dealTime / 4);                        // trigger botBidEvent after delay
+  } else if (role != join && robot[bidder]) {
+    setTimeout(botBidEvent, dealTime / 4);
   }
 }
 
-// relocate hands and dataBlks, fan hands, then await fannedEvent
+// relocate hands and datBlks, fan hands, then await fannedEvent
 function gatheredEvent() {
   for (const c of cArray)
     card[c].g = hand;
   relocate();
   for (const c of cArray)
     if (show[hands] || card[c].p == p0)
-      moveCard(c, gone, 0, hand, c, true, dealTime / 10);
+      moveCard(c, gone, 0, hand, true, dealTime / 10);
     else
-      moveCard(c, gone, 0, hand, -c, false, dealTime / 10);
+      moveCard(c, gone, 0, hand, false, dealTime / 10);
   setTimeout(fannedEvent, dealTime / 10);
 }
 
 // Gather hands, then await gatheredEvent
 function dealtEvent() {
   for (const c of cArray)
-    moveCard(c, heap, 0, gone, -c, false, dealTime / 20);
+    moveCard(c, heap, 0, gone, false, dealTime / 20);
   setTimeout(gatheredEvent, dealTime / 20);
 }
 
 // Deal cards based on dealMsg
 function dealEvent(m) {
+  helpIco.dataset.topic = 'bidHlp';
   log(`${player[dealer]}: {deal:[...]}`);
-  for (const c of cArray) {                                   // deck is from m.deal, offset to my perspective
+  for (const c of cArray) {
     card[c].c = c;
     card[c].p = plyr[c];
     card[c].o = teamO[card[c].p];
@@ -1768,19 +1841,19 @@ function dealEvent(m) {
     card[c].t = high[card[c].v];
     card[c].g = hand;
     card[c].m = false;
-    card[c].z = 0;
     card[c].f = false;
     card[c].k = false;
+    cardImg[c].style.zIndex = zCardImg;
     cardImg[c].style.filter = 'brightness(100%)';
   }
-  bidder = next[dealer];                                      // bidder is left of dealer
-  bid.fill(none);                                             // no bids yet
-  est.fill(typical)                                           // no jump bids yet
-  remaining.fill(4);                                          // no cards played
-  chosen = leadCard = highCard = none;                        // no chosen, lead or high card yet
-  takeO = takeE = 0;                                          // no take yet;
+  bidder = next[dealer];
+  bid.fill(none);
+  est.fill(typical);
+  remaining.fill(4);
+  chosen = leadCard = highCard = none;
+  takeO = takeE = 0;
   logHands();
-  playPag.style.display = 'none';
+  lbbyPag.style.display = 'none';
   gamePag.style.display = 'block';
   handDiv.style.display = 'none';
   for (const p of pArray) {
@@ -1789,41 +1862,40 @@ function dealEvent(m) {
     dataBid[p].style.display = 'inline';
   }
   dataHnt[p1].style.display = dataHnt[p2].style.display = dataHnt[p3].style.display = 'none';
-  dataBlks.style.display = 'block';
-  card[0].g = heap;                                           // ensure dataNam is not under heap
+  datBlks.style.display = 'block';
+  card[0].g = heap;
   relocate();
   let d = 0;
   let p = next[dealer];
   for (const z of cArray) {
     const c = cpArray[p][0] + Math.floor(z / positions);
-    moveCard(c, gone, d, heap, z, false, dealTime / 20, cpArray[dealer][0], c);
+    moveCard(c, gone, d, heap, false, dealTime / 20, cpArray[dealer][0], c);
     d += (dealTime - dealTime / 20) / deckCards;
     p = next[p];
   }
-  playZ = -1000;
   setTimeout(dealtEvent, dealTime);
 }
 
-// Set pPlayer, player, robot, show and dealer based on playerMsg, update playPag, then, deal or await deal
+// Set pPlayer, player, robot, show and dealer based on playerMsg, update lbbyPag, then, deal or await deal
 function playerEvent(m) {
   log(`${m.player[0]}: {player:[${m.player}], flag:[${m.flag}]}`);
-  pPlayer = m.player.indexOf(player[0]);                      // pPlayer is position of player[0] from maker's perspective
-  for (const p of pArray) {                                   // for each position,
-    player[p] = m.player[(p + pPlayer) % positions];                // set player name
-    robot[p] = m.flag[(p + pPlayer) % positions];                   // set robot flag
+  pPlayer = m.player.indexOf(player[0]);
+  for (const p of pArray) {
+    player[p] = m.player[(p + pPlayer) % positions];
+    robot[p] = m.flag[(p + pPlayer) % positions];
   }
-  show[counts] = m.flag[4];                                   // set show[counts] flag
-  show[hands] = m.flag[5];                                    // set show[hands] flag
-  saveSettings();                                             // save settings
-  dealer = (p0 + (positions - pPlayer)) % positions;          // first dealer is p0 from maker's perspective
-  resetPlayPag(none);
-  if (role == 'join') {                                       // if joiner,
-    const group = [];                                           // start group
-    for (const p of pArray)                                     // for each position,
-      if (!robot[p])                                              // if not robot,
-        group.push(player[p]);                                      // add player to group
-    send({ group: group });                                        // send group message to server
-  } else {                                                    // otherwise, send first dealMsg
+  show[counts] = m.flag[4];
+  show[hands] = m.flag[5];
+  localStorage.show = JSON.stringify(show);
+  dealer = (p0 + (positions - pPlayer)) % positions;
+  resetLbbyPag();
+  if (role == join) {
+    const group = [];
+    for (const p of pArray)
+      if (!robot[p])
+        group.push(player[p]);
+    send({ group: group });
+  } else {
     let h = Array(deckCards).fill(0).map((h, i, a) => i % handCards);
     shuffleArray(h, deckCards);
     h = [...h.slice(0, 20).sort(down), ...h.slice(20, 40).sort(down), ...h.slice(40, 60).sort(down), ...h.slice(60, 80).sort(down)];
@@ -1831,14 +1903,14 @@ function playerEvent(m) {
   }
 }
 
-// If maker, update waiting text (not all positions ready) or send setMsg (all positions ready)
+// If host, update waiting text (not all positions ready) or send setMsg (all positions ready)
 function inEvent(m) {
   log(`${m.in}: {in:${m.in}}`);
-  if (role != 'make' || !player.includes(m.in) || setOk[player.indexOf(m.in)])
+  if (role != host || !player.includes(m.in) || setOk[player.indexOf(m.in)])
     return;
   setOk[player.indexOf(m.in)] = true;
   if (setOk.includes(false))
-    playTxt.textContent = `Waiting for ${player[setOk.indexOf(false)]}`;
+    lbbyTxt.textContent = `Waiting for ${player[setOk.indexOf(false)]}`;
   else
     send({ player: player, flag: [...robot, ...show] });
 }
@@ -1858,134 +1930,221 @@ function loginEvent(m) {
   log(`${m.login}: {login:${m.login}}`);
 }
 
-// Set role when solo box is clicked
-function soloEvent() {
-  role = 'solo';
-  saveSettings();
-  resetPlayPag(none);
-}
-
-// Set role when make box is clicked
-function makeEvent(r) {
-  role = 'make';
-  saveSettings();
-  resetPlayPag(none);
-}
-
 // Set role when a role box is clicked
-function joinEvent() {
-  role = 'join';
-  saveSettings();
-  resetPlayPag(none);
+function roleBoxEvent(e) {
+  role = roleBox.indexOf(e.target);
+  initPlayer();
+  resetLbbyPag();
 }
 
-// Update playPag based on nameInp's keydown event
-function nameInpKeyEvent(e) {
-  const k = e.key;
-  const p = nameInp.indexOf(e.target);
-  if (k == 'Backspace' || k == 'Tab' || (nameInp[p].value.length < 10 && k.length == 1 && nameChrs.includes(k)))
+// Handle sign up close event
+function snUpClsEvent() {
+  snUpDlg.close();
+  resetLbbyPag();
+}
+
+// Handle sign up form event
+async function snUpFrmEvent(e) {
+  e.preventDefault();
+  snUpMsg.textContent = '';
+  if (!snUpNam.value.trim()) {
+    snUpMsg.textContent = 'Name is required';
+    snUpNam.focus();
     return;
-  if (k == 'Escape')
-    nameInp[p].value = '';
-  if (k == 'Enter')
-    nameInp[p].blur();
-  e.preventDefault();
-}
-
-// Update playPag when nameInp loses focus
-function nameInpBlurEvent(e) {
-  const p = nameInp.indexOf(e.target);
-  const name = nameInp[p].value.trim();
-  if (name != '') {
-    if (player.includes(name))
-      player[player.indexOf(name)] = 'TBD';
-    player[p] = name;
-    if (!names.includes(name)) {
-      names.push(name);
-      names.sort();
-    }
-    saveSettings();
   }
-  resetPlayPag(none);
+  if (snUpPsw.value != snUpCnf.value) {
+    snUpMsg.textContent = 'Passwords must match';
+    snUpCnf.focus();
+    return;
+  }
+  snUpBtn.disabled = true;
+  try {
+    await signUpUser(snUpNam.value, snUpEml.value, snUpPsw.value);
+  } catch (err) {
+    snUpMsg.textContent = errCode.includes(err.code)? errMsg[errCode.indexOf(err.code)] : 'Authentication error.';
+    log(`SIGNUP_ERROR, err:${err.message}`);
+  } finally {
+    snUpBtn.disabled = false;
+  }
 }
 
-// Prepare to enter a name when a nameList New name or add icon is clicked
-function newEvent(e) {
-  const p = nameLst.indexOf(e.target.parentElement.parentElement);
-  resetPlayPag(none);
-  nameBtn[p].style.display = 'none';
-  nameInp[p].value = '';
-  nameInp[p].placeholder = 'Enter new name';
-  nameInp[p].style.display = 'block';
-  nameInp[p].focus();
+// Handle sign up link event
+function snUpLnkEvent() {
+  snInDlg.close();
+  snUpPsw.type = 'password';
+  snUpImg.src = 'icons/visibility.svg';
+  cnfmPsw.type = 'password';
+  cnfmImg.src = 'icons/visibility.svg';
+  snUpMsg.textContent = '';
+  snUpFrm.reset();
+  snUpDlg.showModal();
+  resetLbbyPag();
 }
 
-// Select a name when a nameLst name is clicked
-function namEvent(e) {
-  const p = nameLst.indexOf(e.target.parentElement.parentElement);
-  const name = e.target.textContent;
-  if (player.includes(name))
-    player[player.indexOf(name)] = 'TBD';
-  player[p] = name;
-  saveSettings();
-  resetPlayPag(none);
-  if (p == p3)
-    showInp[p0].focus();
-  else
-    nameBtn[next[p]].focus();
+// Handle reset password link event
+async function rsetLnkEvent() {
+  snInMsg.textContent = '';
+  snInEml.value = snInEml.value.trim();
+  if (!snInEml.reportValidity()) return;
+  snInBtn.disabled = true;
+  try {
+    await resetUserPassword(snInEml.value);
+    snInMsg.textContent = 'Link sent if account exists';
+  } catch (err) {
+    snInMsg.textContent = errCode.includes(err.code)? errMsg[errCode.indexOf(err.code)] : 'Authentication error.';
+    log(`RESET_ERROR, err:${err.message}`);
+  } finally {
+    snInBtn.disabled = false;
+  }
 }
 
-// Delete name when a nameLst del icon is clicked
-function delEvent(e) {
-  const p = nameLst.indexOf(e.target.parentElement.parentElement);
-  const name = e.target.previousElementSibling.textContent;
-  if (player.includes(name))
-    player[player.indexOf(name)] = 'TBD';
-  names.splice(names.indexOf(name), 1);
-  saveSettings();
-  resetPlayPag(p);
+// Handle password toggle button
+function pswdBtnEvent(e) {
+  const btn = e.currentTarget;
+  const inp = btn.previousElementSibling;
+  const img = btn.firstElementChild;
+  const shw = inp.type=='password';
+  inp.type = shw? 'text' : 'password';
+  img.src = shw? 'icons/visibility_off.svg' : 'icons/visibility.svg';
 }
 
-// Open or close a nameLst when a nameBtn or drop icon is clicked
-function nameBtnEvent(e) {
-  const p = Math.max(nameBtn.indexOf(e.target), nameBtn.indexOf(e.target.parentElement));
+// Handle sign in close event
+function snInClsEvent() {
+  snInDlg.close();
+  resetLbbyPag();
+}
+
+// Handle sign in form event and await handleUserChange
+async function snInFrmEvent(e) {
   e.preventDefault();
-  if (getComputedStyle(nameLst[p]).visibility == 'hidden')
-    resetPlayPag(p);
-  else
-    resetPlayPag(none);
-}
-
-// Toggle robot[p] when robot box is clicked
-function botBoxEvent(e) {
-  const p = botBox.indexOf(e.target);
-  robot[p] = !robot[p];
-  saveSettings();
-  resetPlayPag(none);
+  snInMsg.textContent = '';
+  snInBtn.disabled = true;
+  try {
+    await signInUser(snInEml.value, snInPsw.value);
+  } catch (err) {
+    snInMsg.textContent = errCode.includes(err.code)? errMsg[errCode.indexOf(err.code)] : 'Authentication error.';
+    log(`SIGNIN_ERROR, err:${err.message}`);
+  } finally {
+    snInBtn.disabled = false;
+  }
 }
 
 // Toggle show when a show box is clicked
-function showEvent(e) {
-  const s = showInp.indexOf(e.target);
+function setsBoxEvent(e) {
+  const s = setsBox.indexOf(e.currentTarget);
   show[s] = !show[s];
-  saveSettings();
-  resetPlayPag(none);
+  setsImg[s].src = show[s]? chkdSrc : unchkdSrc;
 }
 
-// Handle play ('Play single', 'Start multi' or 'Join multi') button
-function playBtnEvent() {
-  role = role == 'make' && robot[p1] && robot[p2] && robot[p3] ? 'solo' : role;
+// Handle settings close event
+function setsClsEvent() {
+  setsDlg.close();
+  resetLbbyPag();
+}
+
+// Handle settings save event
+function setsFrmEvent() {
+  log(`Save '${setsNam.value}'`);
+  setsDlg.close();
+  resetLbbyPag();
+}
+
+// Handle sign in item event
+function signInItmEvent() {
+  snInPsw.type = 'password';
+  snInImg.src = 'icons/visibility.svg';
+  snInMsg.textContent = '';
+  snInFrm.reset();
+  snInDlg.showModal();
+  resetLbbyPag();
+}
+
+// Handle sign out item event
+async function signOutItmEvent() {
+  try {
+    await signOutUser();
+  } catch (err) {
+    log(`SIGNOUT_ERROR, err:${err.message}`);
+    usrName = '';
+    initPlayer();
+    online = false;
+    lineIco.style.display = ''; 
+    resetLbbyPag();
+  }
+}
+
+// Handle settings item event
+function settingsItmEvent() {
+  setsFrm.reset();
+  setsNam.value = usrName;
+  setsNam.style.opacity = usrName && role==play? '1.0' : '0.4';
+  setsNam.disabled = !usrName || role!=play;
+  setsNam.focus();
+  setsNam.ariaSelected();
+  stsBoxs.style.opacity = role==join? '0.4' : '1.0';
+  setsBox[counts].disabled = setsBox[hands].disabled = role==join;
+  setsMsg.textContent = '';
+  setsDlg.showModal();
+  resetLbbyPag();
+}
+
+// Handle reload item event
+function reloadItmEvent() {
+  location.reload();
+}
+
+// Select an item when a dropLst item is clicked
+function dropLstEvent(e) {
+  if (e.target == e.currentTarget) return;
+  const p = dropLst.indexOf(e.currentTarget);
+  const item = e.target.textContent;
+  if (p == ps) {
+    switch (item) {
+      case 'Sign In':
+        signInItmEvent();
+        break;
+      case 'Sign Out':
+        signOutItmEvent();
+        break;
+      case 'Settings':
+        settingsItmEvent();
+        break;
+      case 'Reload':
+        reloadItmEvent();
+    }
+  } else {
+    if (player.includes(item)) 
+      player[player.indexOf(item)] = 'TBD';
+    player[p] = item;
+    robot[p] = botName.includes(item);
+    resetLbbyPag();
+  }
+}
+
+// Open or close a dropLst when a dropBtn or drop icon is clicked
+function dropBtnEvent(e) {
+  const n = dropBtn.indexOf(e.currentTarget);
+  if (getComputedStyle(dropLst[n]).visibility == 'hidden') {
+    resetLbbyPag();
+    showLst(n);
+  } else
+    resetLbbyPag();
+}
+
+// Handle lobby button
+function lbbyBtnEvent(e) {
+  if (role==host && robot[p1] && robot[p2] && robot[p3])
+    role = play;
   switch (role) {
-    case 'solo':
+    case play:
       robot[p1] = robot[p2] = robot[p3] = true;
-      saveSettings();
       send({ player: player, flag: [...robot, ...show] });
       break;
-    case 'make':
+    case host:
       setOk.splice(0, positions, true, robot[1], robot[2], robot[3]);
-      playBtn.style.display = 'none';
-      playTxt.textContent = `Waiting for ${setOk.includes(false) ? player[setOk.indexOf(false)] : 'server'}`;
-      playTxt.style.display = 'block';
+      lbbyBtn.style.display = 'none';
+      lbbyTxt.textContent = `Waiting for ${setOk.includes(false) ? player[setOk.indexOf(false)] : 'server'}`;
+      lbbyTxt.style.display = 'block';
       const group = [];
       for (const p of pArray)
         if (!robot[p])
@@ -1993,232 +2152,125 @@ function playBtnEvent() {
       send({ login: player[0] });
       send({ group: group });
       break;
-    case 'join':
-      playBtn.style.display = 'none';
-      playTxt.textContent = `Waiting for ${online ? 'starter' : 'server'}`;
-      playTxt.style.display = 'block';
+    case join:
+      lbbyBtn.style.display = 'none';
+      lbbyTxt.textContent = `Waiting for ${online ? 'starter' : 'server'}`;
+      lbbyTxt.style.display = 'block';
       send({ login: player[0] });
   }
-  resetPlayPag(none);
+  resetLbbyPag();
 }
 
-// If pong not received in time, close websocket and force new websocket
-function pongTimerEvent() {
-  log(`pongTimerEvent`);
-  websocket.close();
-  websocket.onclose = websocket.onerror = websocket.onmessage = websocket.onopen = null;
-  createSocket(true);
-}
-
-// Handle incoming websocket message event e
-function wsMessageEvent(e) {
-  let logged = false;                                         // server message not yet logged
-
-  // Ignore message if it won't parse
-  try { JSON.parse(e.data) } catch (error) {
-    note(`ignored (caught:${error.name}, detail:${error.message})`);
-    return;
-  }
-
-  // Ignore message if it won't parse to a simple object
-  const m = JSON.parse(e.data);                               // m is the message object
-  if (typeof m != 'object' || m == 'null' || Array.isArray(m)) {
-    note(`ignored (not object)`);
-    return;
-  }
-
-  // Handle pongMsg
-  if (conforms(e.data, pongSyn)) {                            // if pongMsg string,
-    clearTimeout(pongTimer);                                    // reset pongTimer
-    pongTimer = setTimeout(pongTimerEvent, pongTime);
-    if (m.id == '') {                                           // if not logged in,
-      //note('ignored (empty id)');                                 // note action taken
-      return;                                                     // ignore pong
-    }
-    if (m.pong > txed) {                                        // if rxed more than txed,
-      note(`advanced (txed:${txed})`);                            // note action taken
-      q.length = txed = m.pong;                                   // advance queue and txed to match rxed
-    }
-    if (txed > m.pong && Date.now() > txms + pongTime)                // if more txed than rxed and enough time has elapsed,
-      for (let i = m.pong; i < txed; i++) {                           // for every unrxed message that was txed,
-        note(`resent ${q[i].slice(0, 90)}`);                         // note action taken
-        websocket.send(q[i]);                                           // resend unrxed message
-      }
-    else                                                        // otherwise,
-      //note(`no action required`);                                 // note action taken
-      return;                                                     // return
-  }
-
-  // Handle all other valid messages
-  if (msgIndex(e.data, validSyn) != none) {                   // if valid message string,
-    if (m.t > rxed) {                                           // if txed more than rxed,
-      note(`ignored (rxed:${rxed})`);                             // note action taken
-      return;                                                     // return to allow server to resend lost
-    }
-    if (rxed > m.t) {                                           // if rxed more than txed,
-      note(`rewound (rxed:${rxed})`);                             // note action taken
-      rxed = m.t;                                                 // rewind rxed to match txed
-    }
-    rxed++;                                                     // increment server msgs rxed counter
-    setTimeout(msgFunct[msgIndex(e.data, validSyn)], 0, m);     // dispatch message object
-    return;                                                     // return;
-  }
-
-  // Handle unrecognized message
-  note(`discarded (unrecognized)`);                           // note action
-  return;
-
-  // Note server message (one time) and action taken
-  function note(action) {
-    if (!logged)
-      log(`${e.data.slice(0, 100)}`);
-    if (action)
-      log(`-- ${action}`);
-    logged = true;
-  }
-}
-
-// Websocket open: Display online, transmit queued messages, start pong timer
-function wsOpenEvent() {
-  log(`wsOpenEvent`);
-  online = true;                                              // note player[0] is online
-  playIco.style.display = 'none';
-  gameIco.style.display = 'none';
-  netDlg.close();
-  for (let i = txed; i < q.length; i++) {                          // for each untxed client message,
-    websocket.send(q[i]);                                       // tx untxed client message
-    txed++;                                                      // increment tx number
-  }
-  clearTimeout(pongTimer);
-  pongTimer = setTimeout(pongTimerEvent, pongTime);
-}
-
-// Websocket close: Display offline, stop pongTimer, start reconnect attempts
-function wsCloseEvent() {
-  log(`wsCloseEvent`);
-  online = false;
-  playIco.style.display = 'block';
-  gameIco.style.display = 'block';
-  if (role != 'solo')
-    netDlg.showModal();
-  clearTimeout(pongTimer);
-  clearInterval(wsTimer);
-  wsTimer = setInterval(wsTimerEvent, wsTime)
-}
-
-// Ignore websocket error events
-function wsErrorEvent() {
-  log(`wsErrorEvent`);
-}
-
-// Send periodic pingMsg and make periodic reconnect attempts
-function wsTimerEvent() {
-  if (websocket) {
-    switch (websocket.readyState) {
-      case WebSocket.CONNECTING:
-        log(`wsTimerEvent: connecting`);
-        break;
-      case WebSocket.OPEN:
-        //log(`wsTimerEvent: open`);
-        websocket.send(JSON.stringify({ 'id': player[0], ping: rxed }));
-        break;
-      case WebSocket.CLOSING:
-        log(`wsTimerEvent: closing`);
-        break;
-      case WebSocket.CLOSED:
-        log(`wsTimerEvent: closed`);
-        createSocket();
-    }
-  }
-}
-
-// Ignore context menu events
-function contextmenuEvent(e) {
-  e.preventDefault();
-}
-
-// Set dynamic sizes and, if sizes changed, redraw deck
-function resizeEvent() {
-  const em = Number.parseFloat(getComputedStyle(safe).fontSize);
-  vw = Number.parseFloat(getComputedStyle(safe).width);
-  vh = Number.parseFloat(getComputedStyle(safe).height);
+// Handle resize animation frame
+function resizeFrameEvent() {
+  resizing = false;
+  vw = safeDiv.clientWidth;
+  vh = safeDiv.clientHeight;
+  if (vh==vh0 && vw==vw0) return;
+  vh0 = vh;
+  vw0 = vw;
+  const em = Math.min(vw, vh) * 0.042;
   cardw = 4 * em;
   cardh = 5.6 * em;
   iconh = 1.32 * em;
   pad = 0.4 * em;
-  if (vh != vh0 || vw != vw0) {
-    vh0 = vh;
-    vw0 = vw;
-    relocate();
-    for (const c of cArray)
-      moveCard(c, card[c].g, 0, card[c].g, card[c].z, card[c].f, 0);
-  }
+  relocate();
+  for (const c of cArray)
+    moveCard(c, card[c].g, 0, card[c].g, card[c].f, 0);
 }
 
-// Initialize app, then await events
-function loadEvent() {
-
-  // Initialize console, images, help text, and game settings
-  console.clear();                                            // clear console
-  for (const img of document.querySelectorAll('img'))         // prevent player from dragging images
-    img.draggable = false;
-  for (const c of cArray) {                                   // initialize card images
-    cardImg[c].src = backImg[0].src;
-    cardImg[c].style.transform = 'translate(-2.8em, -2em)';
-  }
-  vTxt.textContent = version;                                 // add version to helpPag
-  let s = {};                                                 // assume no session or local settings
-  if ('pinochle' in sessionStorage)                           // if session settings exist,
-    s = JSON.parse(sessionStorage.pinochle);                    // recall session settings
-  else if ('pinochle' in localStorage)                        // otherwise, if local settings exist,
-    s = JSON.parse(localStorage.pinochle);                      // recall local settings
-  if (s.version == version)                                   // if recalled version is ok, replace default settings
-    role = s.role, copy(names, s.names), copy(player, s.player), copy(robot, s.robot), copy(show, s.show);
-  saveSettings();                                             // save session and local settings
-
-  // Log out of old game (if any)
-  //createSocket();                                             // create websocket
-  wsTimer = setInterval(wsTimerEvent, wsTime);                // start heartbeat timer
-  send({ logout: player[0] });                                   // logout and tx out messages
-
-  // Initialize playPag
-  resetPlayPag(none);                                         // initialize playPag
-  nameBtn[p0].focus();
-
-  // Initialize dynamic size and card locations, then draw deck
-  setTimeout(resizeEvent);                                    // initialize size variables and card locations
-
-  // Start service worker (if not running from debugger)
-  /*if (location.origin != 'file://')
-      navigator.serviceWorker.register('service-worker.js', {updateViaCache: 'none'});*/
+// handle resizeEvents (consolidate rapid fire events)
+function resizeEvent() {
+  if (resizing) return;
+  resizing = true;
+  requestAnimationFrame(resizeFrameEvent);
 }
 
-onload = loadEvent;                                  // prepare for load event
-onresize = resizeEvent;                                // prepare for resize event
-oncontextmenu = contextmenuEvent;                           // prepare for context (right-click or long-press) menu events
-
-document.getElementById('helpIco').addEventListener('click', helpEvent);
-document.querySelectorAll('.helpLnk').forEach((e) => { e.addEventListener('click', helpEvent) });
-document.querySelectorAll('.appCloseIco').forEach((e) => { e.addEventListener('click', appCloseEvent) });
-document.getElementById('soloBox').addEventListener('click', soloEvent);
-document.getElementById('makeBox').addEventListener('click', makeEvent);
-document.getElementById('joinBox').addEventListener('click', joinEvent);
-nameBtn.forEach((e) => { e.addEventListener('click', nameBtnEvent) });
-nameInp.forEach((e) => { e.addEventListener('keydown', nameInpKeyEvent) });
-nameInp.forEach((e) => { e.addEventListener('blur', nameInpBlurEvent) });
-window.newEvent = newEvent;
-window.namEvent = namEvent;
-botBox.forEach((e) => { e.addEventListener('click', botBoxEvent) });
-showInp.forEach((e) => { e.addEventListener('click', showEvent) });
-document.getElementById('playBtn').addEventListener('click', playBtnEvent);
-document.getElementById('trumpIco').addEventListener('click', infoEvent);
+// Add event listeners
+onresize = resizeEvent;
+oncontextmenu = e=>e.preventDefault();
+ondragstart = e=>e.preventDefault();
+document.getElementById('helpBtn').addEventListener('click', helpBtnEvent);
+roleBox.forEach((e)=>{e.addEventListener('click', roleBoxEvent)});
+dropBtn.forEach((e)=>{e.addEventListener('click', dropBtnEvent)});
+dropLst.forEach((e)=>{e.addEventListener('click', dropLstEvent)});
+setsBox.forEach((e)=>{e.addEventListener('click', setsBoxEvent)});
+document.getElementById('lbbyBtn').addEventListener('click', lbbyBtnEvent);
+document.getElementById('helpIco').addEventListener('click', helpBtnEvent);
+document.getElementById('trmpIco').addEventListener('click', trmpIcoEvent);
+document.getElementById('pageCls').addEventListener('click', pageClsEvent);
 document.getElementById('passBtn').addEventListener('click', passBtnEvent);
 document.getElementById('lessBtn').addEventListener('click', lessBtnEvent);
-document.getElementById('bidBtn').addEventListener('click', bidBtnEvent);
+document.getElementById('bid_Btn').addEventListener('click', bid_BtnEvent);
 document.getElementById('moreBtn').addEventListener('click', moreBtnEvent);
-trumpBtn.forEach((e) => { e.addEventListener('click', trumpBtnEvent) });
-document.getElementById('okBtn').addEventListener('click', okBtnEvent);
+trmpBtn.forEach((e)=>{e.addEventListener('click', trmpBtnEvent)});
+document.getElementById('needBtn').addEventListener('click', needBtnEvent);
 document.getElementById('tossBtn').addEventListener('click', tossBtnEvent);
 document.getElementById('handBtn').addEventListener('click', handBtnEvent);
 document.getElementById('infoCls').addEventListener('click', infoClsEvent);
-document.querySelectorAll('.helpCls').forEach((e) => { e.addEventListener('click', helpClsEvent) });
+document.querySelectorAll('.helpCls').forEach((e)=>{e.addEventListener('click', helpClsEvent)});
+document.querySelectorAll('.helpScr').forEach((e)=>{e.addEventListener('click', helpClsEvent)});
+document.querySelectorAll('.helpLnk').forEach((e)=>{e.addEventListener('click', helpBtnEvent)});
+document.querySelectorAll('.pswdBtn').forEach((e)=>{e.addEventListener('click', pswdBtnEvent)});
+document.getElementById('snUpLnk').addEventListener('click', snUpLnkEvent);
+document.getElementById('rsetLnk').addEventListener('click', rsetLnkEvent);
+document.getElementById('snInFrm').addEventListener('submit',snInFrmEvent);
+document.getElementById('snInCls').addEventListener('click', snInClsEvent);
+document.getElementById('snUpCls').addEventListener('click', snUpClsEvent);
+document.getElementById('snUpFrm').addEventListener('submit',snUpFrmEvent);
+document.getElementById('setsCls').addEventListener('click', setsClsEvent);
+document.getElementById('setsFrm').addEventListener('submit',setsFrmEvent);
+document.getElementById('termBtn').addEventListener('click', termBtnEvent);
+document.getElementById('termCls').addEventListener('click', termClsEvent);
+document.getElementById('leftBtn').addEventListener('click', leftBtnEvent);
+
+// Initialize app, then await events
+show = localStorage.show? JSON.parse(localStorage.show) : show;
+localStorage.show = JSON.stringify(show);
+resetLbbyPag();
+resizeEvent();
+
+// Start service worker (if not running from debugger)
+//if ('serviceworker' in navigator && location.protocol != 'file:')
+//    navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(console.error);
+
+import {
+  initAuth,
+  signInUser,
+  signUpUser,
+  signOutUser,
+  resetUserPassword,
+  updateUserProfile
+} from '../shared/auth.js';
+
+let currentUser = null; // Firebase User class (https://firebase.google.com/docs/reference/js/auth.user)
+let currentAbly = null; // Ably Realtime class (https://ably.com/docs/sdk/js/v2.0/classes/ably.Realtime.html)
+
+function handleUserChange(user, ablyClient) {
+  currentUser = user;
+  currentAbly = ablyClient;
+  if (!user) {
+    usrName = '';
+    initPlayer();
+    online = false;
+    lineIco.style.display = 'block';
+    setsDlg.close();
+    hstName.length = 0;
+    // update join's namList[0], if necessary
+    // lobbyMembers.textContent = 'Lobby members: none';
+    resetLbbyPag();
+    log('AUTH: signed out');
+    return;
+  }
+  usrName = user.displayName || user.email || 'Player';
+  initPlayer();
+  online = true;
+  lineIco.style.display = 'none';
+  snInDlg.close();
+  snUpDlg.close();
+  setsDlg.close();
+  resetLbbyPag();
+  log(`AUTH: signed in, uid:${user.uid}, displayName:${user.displayName}, email:${user.email}`);
+}
+
+initAuth(handleUserChange, 'pinochle');

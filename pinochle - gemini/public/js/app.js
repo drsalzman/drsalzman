@@ -4,7 +4,7 @@ import {
   signInUser,
   updateUserDisplayName,
   resetUserPassword,
-  signOutUser
+  signOutUser,
 } from './auth.js';
 import {
   enterLobby,
@@ -12,13 +12,12 @@ import {
   leaveLobby,
   enterGame,
   leaveGame,
-  publish
+  publish,
 } from './network.js';
 
 const lobbyMembers = document.getElementById('lobbyMembers');
 const logOutput = document.getElementById('logOutput');
 const authBtn = document.getElementById('authBtn');
-
 const signInDialog = document.getElementById('signInDialog');
 const signInForm = document.getElementById('signInForm');
 const signInEmailInput = document.getElementById('signInEmailInput');
@@ -28,7 +27,6 @@ const forgotPassLink = document.getElementById('forgotPassLink');
 const signInMsg = document.getElementById('signInMsg');
 const signInCancelBtn = document.getElementById('signInCancelBtn');
 const signInSubmitBtn = document.getElementById('signInSubmitBtn');
-
 const signUpDialog = document.getElementById('signUpDialog');
 const signUpForm = document.getElementById('signUpForm');
 const signUpNameInput = document.getElementById('signUpNameInput');
@@ -38,7 +36,6 @@ const signUpConfirmInput = document.getElementById('signUpConfirmInput');
 const signUpMsg = document.getElementById('signUpMsg');
 const signUpCancelBtn = document.getElementById('signUpCancelBtn');
 const signUpSubmitBtn = document.getElementById('signUpSubmitBtn');
-
 const changeProfileDialog = document.getElementById('changeProfileDialog');
 const changeProfileForm = document.getElementById('changeProfileForm');
 const changeNameInput = document.getElementById('changeNameInput');
@@ -46,7 +43,6 @@ const changeProfileMsg = document.getElementById('changeProfileMsg');
 const changeProfileCancelBtn = document.getElementById('changeProfileCancelBtn');
 const changeNameSubmitBtn = document.getElementById('changeNameSubmitBtn');
 const signOutBtn = document.getElementById('signOutBtn');
-
 const matchIdInput = document.getElementById('matchIdInput');
 const joinLobbyBtn = document.getElementById('joinLobbyBtn');
 const leaveLobbyBtn = document.getElementById('leaveLobbyBtn');
@@ -80,19 +76,8 @@ function setModalMessage(el, text, isInfo = false) {
   el.classList.toggle('modal__msg--info', isInfo);
 }
 
-function resetPasswordFields(form) {
-  form.querySelectorAll('input[data-was-password]').forEach((input) => {
-    input.type = 'password';
-    delete input.dataset.wasPassword;
-  });
-  form.querySelectorAll('.modal__eye-btn img').forEach((img) => {
-    img.src = '/icons/visibility.svg';
-  });
-}
-
 function openDialog(dialog, form, msgEl) {
   form.reset();
-  resetPasswordFields(form);
   setModalMessage(msgEl, '');
   if (!dialog.open) dialog.showModal();
 }
@@ -100,17 +85,6 @@ function openDialog(dialog, form, msgEl) {
 function closeDialog(dialog) {
   if (dialog.open) dialog.close();
 }
-
-document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const input = document.getElementById(btn.dataset.togglePassword);
-    const img = btn.querySelector('img');
-    const show = input.type === 'password';
-    input.type = show ? 'text' : 'password';
-    if (show) input.dataset.wasPassword = '1';
-    img.src = show ? '/icons/visibility_off.svg' : '/icons/visibility.svg';
-  });
-});
 
 function getDisplayName(user) {
   return user.displayName || user.email;
@@ -131,16 +105,12 @@ function syncUIState() {
 }
 
 function buildMemberData() {
-  return {
-    playerId: currentUser.uid,
-    name: getDisplayName(currentUser)
-  };
+  return { playerId: currentUser.uid, name: getDisplayName(currentUser) };
 }
 
 function handleUserChange(user, ablyClient) {
   currentUser = user;
   currentAbly = ablyClient;
-
   if (!user) {
     inLobby = false;
     inGame = false;
@@ -150,7 +120,6 @@ function handleUserChange(user, ablyClient) {
     log('AUTH: signed out');
     return;
   }
-
   closeDialog(signInDialog);
   closeDialog(signUpDialog);
   closeDialog(changeProfileDialog);
@@ -158,7 +127,7 @@ function handleUserChange(user, ablyClient) {
   log('AUTH: signed in', {
     uid: user.uid,
     displayName: user.displayName,
-    email: user.email
+    email: user.email,
   });
 }
 

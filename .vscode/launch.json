@@ -2,11 +2,20 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug Pinochle (Live Server)",
+      "name": "Debug Pinochle (Wrangler)",
       "type": "chrome",
       "request": "launch",
-      "url": "http://127.0.0.1:5500",
+      "url": "http://localhost:8787",
       "webRoot": "${workspaceFolder}/pinochle/public"
+    },
+    {
+      "name": "Attach to Wrangler Worker",
+      "type": "node",
+      "request": "attach",
+      "port": 9229,
+      "address": "127.0.0.1",
+      "localRoot": "${workspaceFolder}/pinochle",
+      "remoteRoot": "/"
     }
   ]
 }

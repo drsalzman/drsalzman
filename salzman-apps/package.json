@@ -1,0 +1,13 @@
+{
+  "name": "salzman-apps",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:vendor": "esbuild src/vendor.js --bundle --format=esm --minify --outfile=public/shared/vendor.js",
+    "dev": "wrangler dev --live-reload=false",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

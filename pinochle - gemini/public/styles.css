@@ -119,36 +119,6 @@ body.test-page {
   transition: background-color 5000s ease-in-out 0s;
 }
 
-.modal__password-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.modal__input--password {
-  padding-right: 38px;
-}
-
-.modal__eye-btn {
-  position: absolute;
-  right: 8px;
-  display: flex;
-  align-items: center;
-  padding: 2px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.modal__eye-btn img {
-  filter: invert(0.85);
-  opacity: 0.8;
-}
-
-.modal__eye-btn:hover img {
-  opacity: 1;
-}
-
 .modal__links {
   display: flex;
   justify-content: space-between;

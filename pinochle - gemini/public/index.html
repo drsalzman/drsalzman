@@ -23,12 +23,7 @@
       <button id="leaveLobbyBtn" class="panel__button" type="button" disabled>
         Leave Lobby
       </button>
-      <input
-        id="matchIdInput"
-        class="panel__input"
-        type="text"
-        placeholder="Match ID"
-      />
+      <input id="matchIdInput" class="panel__input" type="text" placeholder="Match ID" />
       <button id="newMatchIdBtn" class="panel__button" type="button">New ID</button>
       <button id="joinGameBtn" class="panel__button" type="button" disabled>
         Join Game
@@ -57,13 +52,8 @@
   <dialog id="signInDialog" class="modal">
     <form id="signInForm" class="modal__form" method="dialog">
       <h3 class="modal__title">Sign In</h3>
-      <input id="signInEmailInput" class="modal__input" type="email" placeholder="Email" autocomplete="email" required/>
-      <div class="modal__password-wrap">
-        <input id="signInPassInput" class="modal__input modal__input--password" type="password" placeholder="Password" autocomplete="current-password" required/>
-        <button class="modal__eye-btn" type="button" data-toggle-password="signInPassInput" aria-label="Toggle password visibility">
-          <img src="/icons/visibility.svg" alt="" width="20" height="20" />
-        </button>
-      </div>
+      <input id="signInEmailInput" class="modal__input" type="email" placeholder="Email" autocomplete="email" required />
+      <input id="signInPassInput" class="modal__input" type="password" placeholder="Password" autocomplete="current-password" required />
       <div class="modal__links">
         <a id="toSignUpLink" class="modal__link" href="#">Sign Up?</a>
         <a id="forgotPassLink" class="modal__link" href="#">Forgot Password?</a>
@@ -79,20 +69,10 @@
   <dialog id="signUpDialog" class="modal">
     <form id="signUpForm" class="modal__form" method="dialog">
       <h3 class="modal__title">Sign Up</h3>
-      <input id="signUpNameInput" class="modal__input" type="text" placeholder="Display Name" autocomplete="name" required/>
-      <input id="signUpEmailInput" class="modal__input" type="email" placeholder="Email" autocomplete="email" required/>
-      <div class="modal__password-wrap">
-        <input id="signUpPassInput" class="modal__input modal__input--password" type="password" placeholder="Password (6+ chars)" autocomplete="new-password" required/>
-        <button class="modal__eye-btn" type="button" data-toggle-password="signUpPassInput" aria-label="Toggle password visibility">
-          <img src="/icons/visibility.svg" alt="" width="20" height="20" />
-        </button>
-      </div>
-      <div class="modal__password-wrap">
-        <input id="signUpConfirmInput" class="modal__input modal__input--password" type="password" placeholder="Confirm Password" autocomplete="new-password" required/>
-        <button class="modal__eye-btn" type="button" data-toggle-password="signUpConfirmInput" aria-label="Toggle password visibility">
-          <img src="/icons/visibility.svg" alt="" width="20" height="20" />
-        </button>
-      </div>
+      <input id="signUpNameInput" class="modal__input" type="text" placeholder="Display Name" autocomplete="name" required />
+      <input id="signUpEmailInput" class="modal__input" type="email" placeholder="Email" autocomplete="email" required />
+      <input id="signUpPassInput" class="modal__input" type="password" placeholder="Password (6+ chars)" autocomplete="new-password" required />
+      <input id="signUpConfirmInput" class="modal__input" type="password" placeholder="Confirm Password" autocomplete="new-password" required />
       <p id="signUpMsg" class="modal__msg"></p>
       <div class="modal__actions">
         <button id="signUpCancelBtn" class="panel__button" type="button">Cancel</button>
@@ -104,7 +84,7 @@
   <dialog id="changeProfileDialog" class="modal">
     <form id="changeProfileForm" class="modal__form" method="dialog">
       <h3 class="modal__title">Profile</h3>
-      <input id="changeNameInput" class="modal__input" type="text" placeholder="Display Name" autocomplete="name" required/>
+      <input id="changeNameInput" class="modal__input" type="text" placeholder="Display Name" autocomplete="name" required />
       <p id="changeProfileMsg" class="modal__msg"></p>
       <div class="modal__actions">
         <button id="changeProfileCancelBtn" class="panel__button" type="button">Cancel</button>

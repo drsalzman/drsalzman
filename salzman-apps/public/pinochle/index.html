@@ -1,0 +1,910 @@
+<!doctype html> 
+<html lang=en-US>
+  <head>
+    <meta charset=utf-8>
+    <title>Pinochle</title>
+    <meta name=viewport content='width=device-width, initial-scale=1, viewport-fit=cover'>
+    <link rel=manifest href=pinochle.webmanifest>
+    <link rel=icon href=icons/any192.png>
+    <link rel=apple-touch-icon href=icons/any192.png>
+    <link rel=stylesheet href=styles.css>
+    <script type=module src=scripts.js></script>
+  </head>
+  <body id=body>
+    <div id=safeDiv>
+      <div id=lbbyPag>
+        <div id=helpBtn data-topic=lobbyHlp>Help</div>
+        <div id=lbbyTtl>Welcome to Double Deck Pinochle!</div>
+        <div id=rolBoxs>
+          <div>
+            <label for=soloBox>Play single:</label>
+            <input id=soloBox class=roleBox type=image src=icons/checked.svg>
+          </div>
+          <div></div>
+          <div>
+            <label for=hostBox>Host multi:</label>
+            <input id=hostBox class=roleBox type=image src=icons/unchecked.svg>
+          </div>
+          <div></div>
+          <div>
+            <label for=joinBox>Join multi:</label>
+            <input id=joinBox class=roleBox type=image src=icons/unchecked.svg>
+          </div>
+        </div>
+        <div class=nameRow>
+          <label for=dropLst0>Host:</label>
+          <div>
+            <button class=dropBtn disabled>
+              <span class=dropSpn>South</span>
+              <img class=dropImg src=icons/drop.svg>
+            </button>
+            <div id=dropLst0 class=dropLst></div>
+          </div>
+          <div></div>
+        </div>
+        <div class=nameRow>
+          <label for=dropLst1>Left:</label>
+          <div>
+            <button class=dropBtn disabled>
+              <span class=dropSpn>West</span>
+              <img class=dropImg src=icons/drop.svg>
+            </button>
+            <div id=dropLst1 class=dropLst></div>
+          </div>
+          <div></div>
+        </div>
+        <div class=nameRow>
+          <label for=dropLst2>Across:</label>
+          <div>
+            <button class=dropBtn disabled>
+              <span class=dropSpn>North</span>
+              <img class=dropImg src=icons/drop.svg>
+            </button>
+            <div id=dropLst2 class=dropLst></div>
+          </div>
+          <div></div>
+        </div>
+        <div class=nameRow>
+          <label for=dropLst3>Right:</label>
+          <div>
+            <button class=dropBtn disabled>
+              <span class=dropSpn>East</span>
+              <img class=dropImg src=icons/drop.svg>
+            </button>
+            <div id=dropLst3 class=dropLst></div>
+          </div>
+          <div></div>
+        </div>
+        <div id=signDrp>
+          <button id=signBtn class=dropBtn>
+            <span class=dropSpn>Sign In</span>
+            <img class=dropImg src=icons/drop.svg>
+          </button>
+          <div id=signLst class=dropLst></div>
+        </div>
+        <div id=lbyBtns>
+          <button id=lbbyBtn>Play</button>
+          <div id=lbbyTxt>Waiting for host</div>
+        </div>
+      </div>
+      <div id=gamePag>
+        <img id=helpIco src=icons/help.svg alt=help data-topic=bidHlp>
+        <img id=trmpIco src=suits/club.svg alt=info>
+        <div id=trmpTxt></div>
+        <img id=lineIco src=icons/offline.svg alt=offline>
+        <img id=pageCls src=icons/close.svg alt=close>
+        <div id=gameDiv>
+          <div id=bid_Div>
+            <div id=meldTbl>
+              <div id=trumpCol>
+                If trump:<br>
+                <img class=trumpImg src=suits/spade.svg alt=spade><br>
+                <img class=trumpImg src=suits/heart.svg alt=heart><br>
+                <img class=trumpImg src=suits/club.svg alt=club><br>
+                <img class=trumpImg src=suits/diamond.svg alt=diamond>
+              </div>
+              <div id=meldColumn>
+                Total meld:<br>
+                <span class=meldSpn></span><br>
+                <span class=meldSpn></span><br>
+                <span class=meldSpn></span><br>
+                <span class=meldSpn></span>
+              </div>
+            </div>
+            <div id=bidBtns>
+              <input id=passBtn type=button value=Pass>
+              <input id=lessBtn type=button value='<'>
+              <input id=bid_Btn type=button value=50>
+              <input id=moreBtn type=button value='>'>
+              <div id=bid_Txt>Waiting for others</div>
+            </div>
+          </div>
+          <div id=trmBtns>
+            <div><input class=trmpBtn type=button value=Spades data-suit=spades></div>
+            <div><input class=trmpBtn type=button value=Hearts data-suit=hearts></div>
+            <div><input class=trmpBtn type=button value=Clubs data-suit=clubs></div>
+            <div><input class=trmpBtn type=button value=Diamonds data-suit=diamonds></div>
+          </div>
+          <div id=needDiv>
+            <p class=needPar>You picked hearts.</p>
+            <p class=needPar>Your meld is 20.<br>Their meld is 20.</p>
+            <p class=needPar>You need 30 points.<br>They need 20 points.</p>
+            <div id=needBtns>
+              <input id=needBtn type=button value=OK>
+              <input id=tossBtn type=button value=Toss>
+              <div id=needTxt>Waiting for others</div>
+            </div>
+          </div>
+          <div id=handDiv>
+            <div id=handGrd>
+              <div class=handCel></div>
+              <div class=handCel><u>Your</u></div>
+              <div class=handCel><u>Their</u></div>
+              <div class=handCel>Old</div>
+              <div class=handCel></div>
+              <div class=handCel></div>
+              <div class=handCel>Bid</div>
+              <div class=handCel></div>
+              <div class=handCel></div>
+              <div class=handCel>Meld</div>
+              <div class=handCel></div>
+              <div class=handCel></div>
+              <div class=handCel>Take</div>
+              <div class=handCel></div>
+              <div class=handCel></div>
+              <div class=handCel>New</div>
+              <div class=handCel></div>
+              <div class=handCel></div>
+            </div>
+            <p id=handPar></p>
+            <input id=handBtn type=button value=OK>
+            <div id=handTxt>Waiting for others</div>
+          </div>
+          <div id=infoDiv>
+            <img id=infoCls src=icons/close.svg alt=close>
+            <div id=infoBdr>Grampy won bid.</div>
+            <div id=infoGrd>
+              <u>Out</u>
+              <img class=infoImg src=suits/spade.svg>
+              <img class=infoImg src=suits/heart.svg>
+              <img class=infoImg src=suits/club.svg>
+              <img class=infoImg src=suits/diamond.svg>
+              <span>Aces</span>
+              <div class=infoCel>0</div>
+              <div class=infoCel>1</div>
+              <div class=infoCel>2</div>
+              <div class=infoCel>3</div>
+              <span>Total</span>
+              <div class=infoCel>4</div>
+              <div class=infoCel>5</div>
+              <div class=infoCel>6</div>
+              <div class=infoCel>7</div>
+            </div>
+            <div id=infoTxt>You've taken 15 of 20. They've taken 15 of 20.</div>
+          </div>
+        </div>
+        <div id=datBlks>
+          <div id=dataBlk0>
+            <div id=dataNam0 class=dataNam></div>
+            <div id=dataBid0 class=dataBid></div>
+            <div id=dataHnt0 class=dataHnt>
+              <span class=dataSpn>A</span><img src=suits/spade.svg>
+              <span class=dataSpn>L</span><img src=suits/heart.svg>
+              <span class=dataSpn>?</span><img src=suits/club.svg>
+              <span class=dataSpn>X</span><img src=suits/diamond.svg>
+            </div>
+          </div>
+          <div id=dataBlk1>
+            <span id=dataNam1 class=dataNam></span>
+            <span id=dataBid1 class=dataBid></span>
+            <span id=dataHnt1 class=dataHnt>
+              <span class=dataSpn>A</span><img src=suits/spade.svg>
+              <span class=dataSpn>L</span><img src=suits/heart.svg>
+              <span class=dataSpn>?</span><img src=suits/club.svg>
+              <span class=dataSpn>X</span><img src=suits/diamond.svg>
+            </span>
+          </div>
+          <div id=dataBlk2>
+            <div id=dataNam2 class=dataNam></div>
+            <div id=dataBid2 class=dataBid></div>
+            <div id=dataHnt2 class=dataHnt>
+              <span class=dataSpn>A</span><img src=suits/spade.svg>
+              <span class=dataSpn>L</span><img src=suits/heart.svg>
+              <span class=dataSpn>?</span><img src=suits/club.svg>
+              <span class=dataSpn>X</span><img src=suits/diamond.svg>
+            </div>
+          </div>
+          <div id=dataBlk3>
+            <div id=dataNam3 class=dataNam></div>
+            <div id=dataBid3 class=dataBid></div>
+            <div id=dataHnt3 class=dataHnt>
+              <span class=dataSpn>A</span><img src=suits/spade.svg>
+              <span class=dataSpn>L</span><img src=suits/heart.svg>
+              <span class=dataSpn>?</span><img src=suits/club.svg>
+              <span class=dataSpn>X</span><img src=suits/diamond.svg>
+            </div>
+          </div>
+        </div>
+        <div id=sldImgs>
+          <img id=slide0 class=slidImg src=icons/slide.svg alt=slide>
+          <img id=slide1 class=slidImg src=icons/slide.svg alt=slide>
+          <img id=slide2 class=slidImg src=icons/slide.svg alt=slide>
+          <img id=slide3 class=slidImg src=icons/slide.svg alt=slide>
+        </div>
+        <div id=crdImgs>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+          <img class=cardImg src=cards/cb.svg><img class=cardImg src=cards/cb.svg>
+        </div>
+        <div id=facImgs>
+          <img class=faceImg src=cards/jd.svg><img class=faceImg src=cards/qd.svg>
+          <img class=faceImg src=cards/kd.svg><img class=faceImg src=cards/td.svg>
+          <img class=faceImg src=cards/ad.svg><img class=faceImg src=cards/jc.svg>
+          <img class=faceImg src=cards/qc.svg><img class=faceImg src=cards/kc.svg>
+          <img class=faceImg src=cards/tc.svg><img class=faceImg src=cards/ac.svg>
+          <img class=faceImg src=cards/jh.svg><img class=faceImg src=cards/qh.svg>
+          <img class=faceImg src=cards/kh.svg><img class=faceImg src=cards/th.svg>
+          <img class=faceImg src=cards/ah.svg><img class=faceImg src=cards/js.svg>
+          <img class=faceImg src=cards/qs.svg><img class=faceImg src=cards/ks.svg>
+          <img class=faceImg src=cards/ts.svg><img class=faceImg src=cards/as.svg>
+        </div>
+        <div id=bckImgs>
+          <img class=backImg src=cards/cb.svg>
+        </div>
+      </div>
+      <div id=helpGrp>
+        <div id=lobbyHlp class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Double Deck Pinochle v0.1</div>
+          <p class=helpPar>
+            This <button class=helpLnk data-topic=loadShot>page</button> allows you to start or join a game:
+          </p>
+          <ul>
+            <li>Click Start Game to create a new game</li>
+            <li>Click Join Game to join an existing game</li>
+          </ul>
+          <p class=helpPar>
+            Note that you must be online to start or join a multiplayer game.
+          </p>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=tutorial>Tutorial</button>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+          <p class=helpPar>
+            &copy; 2026 David Salzman<br>
+            salzman.apps@gmail.com
+          </p>
+        </div>
+        <div id=loadShot class='helpTpc helpScr'>
+          <img src=screens/loadpage.png alt=loadpage>
+        </div>
+        <div id=tutorial class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Tutorial</div>
+          <p class=helpPar>
+            Click these helpLnks to learn how to play double deck Pinochle:
+          </p>
+          <ul>
+            <li><button class=helpLnk data-topic=setup>Set Up</button></li>
+            <li><button class=helpLnk data-topic=bidding>Bidding</button></li>
+            <li><button class=helpLnk data-topic=playing>Playing</button></li>
+            <li><button class=helpLnk data-topic=scoring>Scoring</button></li>
+            <li><button class=helpLnk data-topic=comm>Communication</button></li>
+            <li><button class=helpLnk data-topic=counts>Counts</button></li>
+            <li><button class=helpLnk data-topic=strategy>Strategy</button></li>
+            <li><button class=helpLnk data-topic=terms>Terms</button></li>
+          </ul>
+        </div>
+        <div id=setup class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Set Up</div>
+          <p class=helpPar>
+            To start a game:
+          </p>
+          <ul>
+            <li>Select your name to identify yourself</li>
+            <li>Select bot/human to identify type</li>
+            <li>Select bot names, if any, to identify bots</li>
+            <li>Announce the game number to inform humans</li>
+            <li>Check/uncheck options to show assistance</li>
+            <li>Select joining human names to identify humans</li>
+            <li>Click Start to deal the cards</li>
+          </ul>
+          <p class=helpPar>
+            To join a game:
+          </p>
+          <ul>
+            <li>Select your name to identify yourself</li>
+            <li>Type game number to pick which game</li>
+            <li>Click Join to join the game</li>
+            <li>Wait for the cards to be dealt</li>
+          </ul>
+          <p class=helpPar>
+            The player who starts the game will shuffle and deal the deck</button>.
+          </p>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=bidding class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Bidding</div>
+          <p class=helpPar>
+            The player to the dealer's left must bid at least 50 or pass.
+            The next player must bid higher (5 higher starting at 60) or pass.
+            This continues until someone wins the bid.
+            If three players pass, the fourth must bid.
+            The bid winner picks trump and decides whether to play.
+          </p>
+          <p class=helpPar>
+            If you win the bid, you'll pick trump and play the first card.
+            However, if you don't have a marriage in trump or your team's meld plus take is less than your bid,
+            your team's score will be reduced by your bid.
+          </p>
+          <p class=helpPar>
+            Since normally your partner will have at least 10 meld and your team will take at least 20 of the 50 points,
+            it's usually safe to bid your meld plus 30 points.
+            Of course, if you have a strong hand or your partner has lots of meld, you can bid higher.
+          </p>
+          <p class=helpPar>
+            Starting the bid at 52 or jumping the bid by 2 tells your partner that you have a marriage and about 20 meld.
+            Likewise, 53/3 implies 30, 54/4 implies 40, etc.
+          </p>
+          <p class=helpPar>
+            If your team's meld is at least 20, you reveal your meld when bidding is complete.
+            Otherwise, you only reveal aces around.
+          </p>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=playing class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Playing</div>
+          <p class=helpPar>
+            If you win the bid without a marriage in trump, you must toss the hand.
+            Otherwise, you can choose to lead any card or toss the hand.
+          </p>
+          <p class=helpPar>
+            The player to the left must follow the lead suit if possible, and if the lead's not been trumped,
+            must beat the high card in the lead suit if possible.
+            If they can't follow the lead, they must play trump if possible, and beat any high trump if possible.
+            If they can't follow the lead or play trump, they can play any card.
+            Play continues until everyone's played a card.
+          </p>
+          <p class=helpPar>
+            If you played the highest card, you collect the trick and lead any card.
+            When everyone's played all of their cards, the player to the left of dealer deals the next hand.
+            The game is over when some team's score reaches 500.
+          </p>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=scoring class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Scoring</div>
+          <p class=helpPar>
+            After each hand, each team counts their take.
+            Each ace, ten and king is worth 1 point.
+            Taking the last trick is worth an additional 2 points.
+            If a team's take is less than 20, it won't count towards their score.
+            Likewise, if a team's meld is less than 20, it won't count towards their score.
+          </p>
+          <p class=helpPar>
+            Normally, each team's score increases by their meld plus take.
+            However, if the bid-winning team's meld plus take is less than their bid, their score decreases by their bid.
+            The first team to reach 500, wins.
+            If both teams reach 500, the bid-winning team wins.
+          </p>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=comm class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Communicating</div>
+          <p class=helpPar>
+            You can't directly communicate your cards or strategy to your partner.
+            This would be talking across the table.
+            However, you can communicate certain information by the way you bid and play.
+          </p>
+          <p class=helpPar>
+            For example, if you start the bid at 52 or increase the bid by 2,
+            your partner may assume you have a marriage and 20 meld.
+            Likewise, 53/3 implies 30, 54/4 implies 40, etc.
+          </p>
+          <p class=helpPar>
+            If you play an ace or jack on your partner's ace,
+            your partner may be encouraged to lead that suit when it's convenient.
+          </p>
+          <p class=helpPar>
+            If you start the game, you can choose to show all hands.
+            This allows everyone to <del>cheat</del> <u>learn</u>.
+          </p>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=counts class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Counts</div>
+          <p class=helpPar>
+            You know your own cards.
+            You reveal your cards to others when you lay down your meld, play a card, trump the lead suit,
+            don't beat a high card, or don't follow the lead suit.
+          </p>
+          <p class=helpPar>
+            If you start the game, you can choose to show card counts, including:
+          </p>
+          <ul>
+            <li>Outstanding trump (trump in the other players' hands)
+              next to the trump suit (<img src=suits/heart.svg alt=heart>)</li>
+            <li style=margin-top:0.8em>Outstanding aces and cards in each suit when the trump suit is clicked</li>
+            <li style=margin-top:0.8em>Colored suits (<img src=suits/spade.svg alt=spade>
+              <img src=suits/heart.svg alt=heart> <img src=suits/club.svg alt=club>
+              <img src=suits/diamond.svg alt=diamond>) next to the other players' names:
+              <ul>
+                <li style=margin-top:0.8em>White - player has an ace in that suit</li>
+                <li>Light gray - player may have an ace in suit</li>
+                <li>Dark gray - player has no ace in that suit</li>
+                <li>Black - player has no cards in that suit</li>
+              </ul>
+            </li>
+          </ul>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=strategy class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Strategy</div>
+          <p class=helpPar>
+            You should bid up to a limit based on your meld, your estimate of your partner's meld (perhaps based on a jump
+            bid),
+            and your estimate of the strength of your playing hand.
+          </p>
+          <p class=helpPar>
+            You should count the cards that players reveal as meld.
+            For example, if someone reveals a king of clubs but no queen of clubs, you know they don't have a queen of
+            clubs.
+            You should also count the cards players reveal during play.
+            For example, if someone plays a jack of clubs on a king of clubs, you know they don't have a ten or ace of
+            clubs.
+          </p>
+          <p class=helpPar>
+            If a bot estimates that its team can win the trick, it plays the card that it estimates will take the trick,
+            take the most points, spend the fewest of its team's high and trump cards, and
+            waste the most of its opponents' high and trump cards.
+            If the bot estimates that its team will lose the trick, it plays the card that it estimates will
+            lose the fewest points, waste the fewest of its team's high and trump cards, and
+            waste the most of its opponents' high and trump cards.
+          </p>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=terms class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Terms</div>
+          <ul>
+            <li>Players: the four named players</li>
+            <li>Teams: you and your partner vs. them</li>
+            <li>Suit: spades, hearts, clubs, diamonds</li>
+            <li>Rank: ace, ten, king, queen, jack (in that order)</li>
+            <li>Deck: 80 cards - 4 of each rank in each suit</li>
+            <li>Hand: cards held by a player - initially 20</li>
+            <li>Bid: compete for right to pick trump and lead</li>
+            <li>Pass: withdraw from bidding</li>
+            <li>Trump: the suit that outranks the other suits</li>
+            <li>Lead: the first card played</li>
+            <li>Trick: a set of four played cards</li>
+            <li><button class=helpLnk data-topic=meld>Meld</button>: valuable sets of cards in a player's hand</li>
+            <li>Around: one specific rank in each suit</li>
+            <li>Marriage: king and queen in a suit</li>
+            <li>Run: one of each rank in a suit</li>
+            <li>Pinochle: queen of spades & jack of diamonds</li>
+            <li><button class=helpLnk data-topic=take>Take</button>: points earned by the trick winner</li>
+            <li>Toss: decide to not play a hand</li>
+          </ul>
+        </div>
+        <div id=meld class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Meld</div>
+          <p class=helpPar>
+            The valuable sets of cards in your hand.
+          </p>
+          <div id=meldGrd>
+            <div><u>Card Set in Hand</u></div>
+            <div><u>Single</u></div>
+            <div><u>Double</u></div>
+            <div><u>Triple</u></div>
+            <div>
+              Aces around
+              (<img src=suits/spade.svg><img src=suits/heart.svg><img src=suits/club.svg><img src=suits/diamond.svg>)
+            </div>
+            <div>10</div>
+            <div>100</div>
+            <div>500</div>
+            <div>Kings around</div>
+            <div>8</div>
+            <div>80</div>
+            <div>500</div>
+            <div>Queens around</div>
+            <div>6</div>
+            <div>60</div>
+            <div>500</div>
+            <div>Jacks around</div>
+            <div>4</div>
+            <div>40</div>
+            <div>500</div>
+            <div>Trump run (A,10,K,Q,J)</div>
+            <div>15</div>
+            <div>150</div>
+            <div>500</div>
+            <div>Pinochle (Q<img src=suits/spade.svg>,J<img src=suits/diamond.svg>)</div>
+            <div>4</div>
+            <div>30</div>
+            <div>90</div>
+            <div>Non-trump marriage (K,Q)</div>
+            <div>2</div>
+            <div>4</div>
+            <div>6</div>
+            <div>Trump marriage (not in run)</div>
+            <div>4</div>
+            <div>8</div>
+            <div>12</div>
+          </div>
+          <p class=helpPar>
+            Your meld for each possible trump suit is displayed while you're bidding.
+          </p>
+          <p class=helpPar>
+            Your team's meld is the sum of your meld and your partner's meld.
+            If your team's meld for a hand is less than 20, it won't count towards your team's score.
+          </p>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=take class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Take</div>
+          <p class=helpPar>
+            Points your team earns by winning tricks.
+          </p>
+          <p class=helpPar>
+            Aces, tens and kings are each worth one point.
+            Queens and jacks are worth zero points.
+          </p>
+          <p class=helpPar>
+            The player with the highest card wins the trick.
+            An ace beats a ten.
+            A ten beats a king.
+            A king beats a queen.
+            A queen beats a jack.
+            Any trump beats a non-trump.
+          </p>
+          <p class=helpPar>
+            Winning the last trick in a hand earns an extra two points.
+          </p>
+          <p class=helpPar>
+            Your team's take is the sum of your take and your partner's take.
+            If your team's take for a hand is less than 20, it won't count towards your team's score.
+          </p>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=startHlp class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Start Help</div>
+          <p class=helpPar>
+            This <button class=helpLnk data-topic=startShot>page</button> allows you to start a new game:
+          </p>
+          <ul>
+            <li>Select your name to identify yourself</li>
+            <li>Select bot/human to identify type</li>
+            <li>Select bot names, if any, to identify bots</li>
+            <li>Announce the game number to inform humans</li>
+            <li>Check/uncheck options to show assistance</li>
+            <li>Select joining human names to identify humans</li>
+            <li>Click Start to deal the cards</li>
+          </ul>
+          <p class=helpPar>
+            Note that you and the game server must be online to start a multiplayer game.
+          </p>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=tutorial>Tutorial</button>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=startShot class='helpTpc helpScr'>
+          <div>
+            <img src=screens/startpage.png alt=startpage>
+          </div>
+        </div>
+        <div id=joinHlp class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Join Help</div>
+          <p class=helpPar>
+            This <button class=helpLnk data-topic=joinShot>page</button> allows you to join an existing game:
+          </p>
+          <ul>
+            <li>Select your name to identify yourself</li>
+            <li>Type game number to pick which game</li>
+            <li>Click Join to join the game</li>
+            <li>Wait for the cards to be dealt</li>
+          </ul>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=tutorial>Tutorial</button>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=joinShot class='helpTpc helpScr'>
+          <div>
+            <img src=screens/joinpage.png alt=joinpage>
+          </div>
+        </div>
+        <div id=bidHlp class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Bid Help</div>
+          <p class=helpPar>
+            This <button class=helpLnk data-topic=bidShot>page</button> allows you to bid this hand:
+          </p>
+          <ul>
+            <li>Note the other players' bids</li>
+            <li>Click Pass to pass the bid</li>
+            <li>Click More (>) to increase your bid</li>
+            <li>Click Less (<) (not shown) to decrease your bid</li>
+            <li>Click Bid (53) to submit your bid</li>
+          </ul>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=bidding>Bidding</button>
+            <button class=helpLnk data-topic=tutorial>Tutorial</button>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=bidShot class='helpTpc helpScr'>
+          <div>
+            <img src=screens/bidpage.png alt=bidpage>
+          </div>
+        </div>
+        <div id=trumpHlp class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Trump Help</div>
+          <p class=helpPar>
+            This <button class=helpLnk data-topic=trumpShot>page</button> allows you to pick trump:
+          </p>
+          <ul>
+            <li>Note your hand</li>
+            <li>Note your meld for each trump option</li>
+            <li>Click a trump option</li>
+          </ul>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=bidding>Bidding</button>
+            <button class=helpLnk data-topic=tutorial>Tutorial</button>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=trumpShot class='helpTpc helpScr'>
+          <div>
+            <img src=screens/trumppage.png alt=trumppage>
+          </div>
+        </div>
+        <div id=tossHlp class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Toss Help</div>
+          <p class=helpPar>
+            This <button class=helpLnk data-topic=tossShot>page</button> allows you to toss a hand:
+          </p>
+          <ul>
+            <li>Note Trump (<img src=suits/heart.svg alt=heart>); click to show counts</li>
+            <li>Note everyone's meld (white cards)</li>
+            <li>Note your unrevealed cards (gray)</li>
+            <li>Read the situation report</li>
+            <li>Click OK to continue</li>
+            <li>Click Toss to toss the hand</li>
+          </ul>
+          <p class=helpPar>
+            Note that only the bid winner can toss the hand.
+          </p>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=bidding>Bidding</button>
+            <button class=helpLnk data-topic=counts>Counts</button>
+            <button class=helpLnk data-topic=tutorial>Tutorial</button>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=tossShot class='helpTpc helpScr'>
+          <div>
+            <img src=screens/tosspage.png alt=tosspage>
+          </div>
+        </div>
+        <div id=lobbyHlp class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Lobby Help</div>
+          <p class=helpPar>
+            This <button class=helpLnk data-topic=playShot>page</button> allows you to play cards:
+          </p>
+          <ul>
+            <li>Note Trump suit (<img src=suits/heart.svg alt=heart>)</li>
+            <li>Click Trump suit to show card counts if enabled</li>
+            <li>Note Trump out (5) if enabled</li>
+            <li>Note player card counts (<img src=suits/spade.svg alt=spade> <img src=suits/heart.svg alt=heart>
+              <img src=suits/club.svg alt=club> <img src=suits/diamond.svg alt=diamond>) if enabled
+            </li>
+            <li>Note the card each player has played</li>
+            <li>Note your playable cards (white)</li>
+            <li>Drag or click a card to play that card</li>
+          </ul>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=playing>Playing</button>
+            <button class=helpLnk data-topic=counts>Counts</button>
+            <button class=helpLnk data-topic=tutorial>Tutorial</button>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=playShot class='helpTpc helpScr'>
+          <div>
+            <img src=screens/playpage.png alt=playpage>
+          </div>
+        </div>
+        <div id=handHlp class='helpTpc helpPag'>
+          <img class=helpCls src=icons/close.svg alt=close>
+          <div class=helpTtl>Hand Help</div>
+          <p class=helpPar>
+            This <button class=helpLnk data-topic=handShot>page</button> shows how the hand was scored:
+          </p>
+          <ul>
+            <li>Read the hand and game score</li>
+            <li>Click OK to start the next hand/game</li>
+            <li>Wait for the next hand/game to start</li>
+          </ul>
+          <div class=helpLnks>
+            <button class=helpLnk data-topic=scoring>Scoring</button>
+            <button class=helpLnk data-topic=tutorial>Tutorial</button>
+            <button class=helpLnk data-topic=terms>Terms</button>
+          </div>
+        </div>
+        <div id=handShot class='helpTpc helpScr'>
+          <div>
+            <img src=screens/handpage.png alt=handpage>
+          </div>
+        </div>
+      </div>
+      <dialog id=snInDlg class=dialDlg>
+        <form id=snInFrm method=dialog>
+          <fieldset class=dialFld>
+            <legend>Sign In</legend>
+            <input id=snInEml class=dialInp type=email placeholder=Email autocomplete=email required>
+            <div class=pswdDiv>
+              <input id=snInPsw class=pswdInp type=password placeholder=Password minlength=6 autocomplete=current-password required>
+              <button class=pswdBtn type=button><img id=snInImg class=pswdImg src=icons/visibility.svg></button>
+            </div>
+            <div class=dlgBtns>
+              <button id=snUpLnk class=dialLnk type=button>Sign Up</button>
+              <button id=rsetLnk class=dialLnk type=button>Reset Password</button>
+            </div>
+            <p id=snInMsg class=dialMsg></p>
+            <div class=dlgBtns>
+              <button id=snInCls class=dialBtn type=button>Cancel</button>
+              <button id=snInBtn class=dialBtn type=submit>Sign In</button>
+            </div>
+          </fieldset>
+        </form>
+      </dialog>
+      <dialog id=snUpDlg class=dialDlg>
+        <form id=snUpFrm method=dialog>
+          <fieldset class=dialFld>
+            <legend>Sign Up</legend>
+            <input id=snUpNam class=dialInp type=text placeholder=Name pattern='[A-Za-z0-9 ]{0,10}' title="letters, numbers, spaces" required>
+            <input id=snUpEml class=dialInp type=email placeholder=Email autocomplete=new-password required>
+            <div class=pswdDiv>
+              <input id=snUpPsw class=pswdInp type=password placeholder=Password minlength=6 autocomplete=current-password required>
+              <button class=pswdBtn type=button><img id=snUpImg class=pswdImg src=icons/visibility.svg></button>
+            </div>
+            <div class=pswdDiv>
+              <input id=cnfmPsw class=pswdInp type=password placeholder=Password minlength=6 autocomplete=current-password required>
+              <button class=pswdBtn type=button><img id=cnfmImg class=pswdImg src=icons/visibility.svg></button>
+            </div>
+            <p id=snUpMsg class=dialMsg></p>
+            <div class=dlgBtns>
+              <button id=snUpCls class=dialBtn type=button>Cancel</button>
+              <button id=snUpBtn class=dialBtn type=submit>Sign Up</button>
+            </div>
+          </fieldset>
+        </form>
+      </dialog>
+      <dialog id=setsDlg class=dialDlg>
+        <form id=setsFrm method=dialog>
+          <fieldset class=dialFld>
+            <legend>Settings</legend>
+            <input id=setsNam class=dialInp type=text placeholder=Name pattern='[A-Za-z0-9 ]{0,10}' title="letters, numbers, spaces" autocomplete=nickname>
+            <div id=stsBoxs>
+              <div>
+                <label for=stsBox0>Show counts:</label>
+                <button id=stsBox0 class=setsBox type=button><img class=setsImg src=icons/checked.svg></button>
+              </div>
+              <div></div>
+              <div>
+                <label for=stsBox1>Show hands:</label>
+                <button id=stsBox1 class=setsBox type=button><img class=setsImg src=icons/unchecked.svg></button>
+              </div>
+            </div>
+            <p id=setsMsg class=dialMsg></p>
+            <div class=dlgBtns>
+              <button id=setsCls class=dialBtn type=button>Cancel</button>
+              <button id=setsBtn class=dialBtn type=submit>Save</button>
+            </div>
+          </fieldset>
+        </form>
+      </dialog>
+      <dialog id=lineDlg class=dialDlg>
+        <fieldset class=dialFld>
+          <legend>Offline</legend>
+          Network connection lost.<br>
+          Please wait.
+          <div id=spinner></div>
+        </fieldset>
+      </dialog>
+      <dialog id=termDlg class=dialDlg>
+        <fieldset class=dialFld>
+          <legend>Reload</legend>
+          Terminate this game?
+          <p id=termMsg class=dialMsg></p>
+          <div class=dlgBtns>
+            <button id=termBtn class=dialBtn>Ok</button>
+            <button id=termCls class=dialBtn>Cancel</button>
+          </div>
+        </fieldset>
+      </dialog>
+      <dialog id=leftDlg class=dialDlg>
+        <fieldset class=dialFld>
+          <legend>Game Ended</legend>
+          <span id=leftNam>Grampy</span> left this game.<br><br>
+          <p id=leftMsg class=dialMsg></p>
+          <div class=dlgBtns>
+            <button id=leftBtn>Ok</button>
+          </div>
+        </fieldset>
+      </dialog>
+    </div>
+  </body>
+</html>

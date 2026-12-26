@@ -239,7 +239,7 @@ const snUpEml = document.getElementById('snUpEml');
 const snUpPsw = document.getElementById('snUpPsw');
 const snUpImg = document.getElementById('snUpImg');
 const cnfmPsw = document.getElementById('cnfmPsw');
-const cnfmImg = document.getElementById('cnfmPsw');
+const cnfmImg = document.getElementById('cnfmImg');
 const snUpMsg = document.getElementById('snUpMsg');
 const snUpBtn = document.getElementById('snUpBtn');
 const setsDlg = document.getElementById('setsDlg');
@@ -1952,9 +1952,9 @@ async function snUpFrmEvent(e) {
     snUpNam.focus();
     return;
   }
-  if (snUpPsw.value != snUpCnf.value) {
+  if (snUpPsw.value != cnfmPsw.value) {
     snUpMsg.textContent = 'Passwords must match';
-    snUpCnf.focus();
+    cnfmPsw.focus();
     return;
   }
   snUpBtn.disabled = true;
@@ -1989,7 +1989,7 @@ async function rsetLnkEvent() {
   snInBtn.disabled = true;
   try {
     await resetUserPassword(snInEml.value);
-    snInMsg.textContent = 'Link sent if account exists';
+    snInMsg.textContent = 'Link sent (spam?) if account exists';
   } catch (err) {
     snInMsg.textContent = errCode.includes(err.code)? errMsg[errCode.indexOf(err.code)] : 'Authentication error.';
     log(`RESET_ERROR, err:${err.message}`);

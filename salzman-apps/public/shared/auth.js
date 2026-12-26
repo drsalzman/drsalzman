@@ -12,12 +12,10 @@ import {
 } from './vendor.js';
 
 const firebaseConfig = {
-  apiKey: "YOUR_SALZMANAPPS_API_KEY",
-  authDomain: "firebaseapp.com",
-  projectId: "salzmanapps",
-  storageBucket: "salzmanapps.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBo6bLf3tRGDTEpKpIW9dxI3L4s36AbruU",
+  authDomain: "salzman-apps.firebaseapp.com",
+  projectId: "salzman-apps",
+  appId: "1:227661756962:web:b02d58c4aa8ac342a1287b"
 };
 
 let auth = null;

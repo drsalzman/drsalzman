@@ -2032,8 +2032,7 @@ async function snInFrmEvent(e) {
 // Toggle show when a show box is clicked
 function setsBoxEvent(e) {
   const s = setsBox.indexOf(e.currentTarget);
-  show[s] = !show[s];
-  setsImg[s].src = show[s]? chkdSrc : unchkdSrc;
+  setsImg[s].src = setsImg[s].src.endsWith(chkdSrc)? unchkdSrc : chkdSrc;
 }
 
 // Handle settings close event
@@ -2043,10 +2042,30 @@ function setsClsEvent() {
 }
 
 // Handle settings save event
-function setsFrmEvent() {
-  log(`Save '${setsNam.value}'`);
-  setsDlg.close();
-  resetLbbyPag();
+async function setsFrmEvent(e) {
+  e.preventDefault();
+  show[counts] = setsImg[counts].src.endsWith(chkdSrc);
+  show[hands] = setsImg[hands].src.endsWith(chkdSrc);
+  if (!usrName) {
+    setsDlg.close();
+    resetLbbyPag(); 
+    return;
+  }
+  setsBtn.disabled = true;
+  try {
+    let obj = {};
+    if (currentUser.photoURL) {
+      try { 
+        obj = JSON.parse(currentUser.photoURL);
+      } catch {}
+    }
+    obj.pinochle = { ...obj.pinochle, show: show };
+    await updateUserProfile(setsNam.value.trim(), JSON.stringify(obj));
+  } catch (err) {
+    setsMsg.textContent = err?.message || 'Save failed';
+  } finally {
+    setsBtn.disabled = false;
+  }
 }
 
 // Handle sign in item event
@@ -2079,12 +2098,14 @@ function settingsItmEvent() {
   setsNam.value = usrName;
   setsNam.style.opacity = usrName && role==play? '1.0' : '0.4';
   setsNam.disabled = !usrName || role!=play;
-  setsNam.focus();
-  setsNam.ariaSelected();
   stsBoxs.style.opacity = role==join? '0.4' : '1.0';
+  setsImg[counts].src = show[counts]? chkdSrc : unchkdSrc;
+  setsImg[hands].src = show[hands]? chkdSrc : unchkdSrc;
   setsBox[counts].disabled = setsBox[hands].disabled = role==join;
   setsMsg.textContent = '';
   setsDlg.showModal();
+  setsNam.focus();
+  setsNam.select();
   resetLbbyPag();
 }
 
@@ -2214,14 +2235,19 @@ document.querySelectorAll('.helpLnk').forEach((e)=>{e.addEventListener('click', 
 document.querySelectorAll('.pswdBtn').forEach((e)=>{e.addEventListener('click', pswdBtnEvent)});
 document.getElementById('snUpLnk').addEventListener('click', snUpLnkEvent);
 document.getElementById('rsetLnk').addEventListener('click', rsetLnkEvent);
+document.getElementById('snInDlg').addEventListener('cancel',snInClsEvent);
 document.getElementById('snInFrm').addEventListener('submit',snInFrmEvent);
 document.getElementById('snInCls').addEventListener('click', snInClsEvent);
-document.getElementById('snUpCls').addEventListener('click', snUpClsEvent);
+document.getElementById('snUpDlg').addEventListener('cancel',snUpClsEvent);
 document.getElementById('snUpFrm').addEventListener('submit',snUpFrmEvent);
-document.getElementById('setsCls').addEventListener('click', setsClsEvent);
+document.getElementById('snUpCls').addEventListener('click', snUpClsEvent);
+document.getElementById('setsDlg').addEventListener('cancel',setsClsEvent);
 document.getElementById('setsFrm').addEventListener('submit',setsFrmEvent);
+document.getElementById('setsCls').addEventListener('click', setsClsEvent);
+document.getElementById('termDlg').addEventListener('cancel',termClsEvent);
 document.getElementById('termBtn').addEventListener('click', termBtnEvent);
 document.getElementById('termCls').addEventListener('click', termClsEvent);
+document.getElementById('leftDlg').addEventListener('cancel',leftBtnEvent);
 document.getElementById('leftBtn').addEventListener('click', leftBtnEvent);
 
 // Initialize app, then await events

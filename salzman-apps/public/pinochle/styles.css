@@ -677,15 +677,21 @@ body {
 
 .pswdInp {
   width: 100%;
+  height: 1.3em;
+  border: none;
+  background-color: white;
+  margin-bottom: 1em;
+  padding-left: 0.4em;
   padding-right: 2.25em;
+  display: block;
 }
 
 .pswdBtn {
   position: absolute;
+  top: 0.07em;
   right: 0.4em;
   background: none;
   border: none;
-  padding: 0.25rem;
   cursor: pointer;
   display: flex;
 }

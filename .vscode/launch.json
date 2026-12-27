@@ -2,7 +2,15 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug Pinochle (Wrangler)",
+      "name": "Debug Pinochle (Prod)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "https://salzman-apps.drsalzman.workers.dev/pinochle/",
+      "webRoot": "${workspaceFolder}/salzman-apps/public",
+      "userDataDir": "${env:LOCALAPPDATA}/vscode-chrome-debug"
+    },
+    {
+      "name": "Debug Pinochle (Local Wrangler)",
       "type": "chrome",
       "request": "launch",
       "url": "http://localhost:8787/pinochle/",
